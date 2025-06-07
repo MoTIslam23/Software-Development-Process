@@ -17,3 +17,15 @@ target
 *.iml
 out/
 src/main/java/META-INF
+
+
+*.iml
+.gradle
+local.properties
+.idea/workspace.xml
+.idea/libraries
+.idea
+.DS_Store
+build
+captures
+.externalNativeBuild
