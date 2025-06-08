@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:paddingBottom="24dp"
+        android:text="SDPEncryptor Summer 2025"
+        android:textColor="#673AB7"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Message Text"
+        android:textSize="18sp"/>
+    <EditText
+        android:id="@+id/messageTextID"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="text"
+        android:hint="Enter message"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Scale Input"
+        android:textSize="18sp"
+        android:paddingTop="16dp"/>
+    <EditText
+        android:id="@+id/scaleInputID"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="number"
+        android:text="1"
+        android:hint="Must be coprime to 62"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Shift Input"
+        android:textSize="18sp"
+        android:paddingTop="16dp"/>
+
+    <EditText
+        android:id="@+id/shiftInputID"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Must be greater than or equal to 1 but less than 62"
+        android:inputType="number"
+        android:text="1" />
+
+    <Button
+        android:id="@+id/encodeButtonID"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Encode Message Text"
+        android:layout_gravity="center_horizontal"
+        android:padding="12dp"
+        android:layout_marginTop="24dp"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Message Text Encoded"
+        android:gravity="center"
+        android:textSize="18sp"
+        android:paddingTop="24dp"/>
+
+    <TextView
+        android:id="@+id/encodedTextID"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:gravity="center"
+        android:textSize="20sp"
+        android:padding="8dp"
+        android:background="#EEEEEE"/>
+</LinearLayout>
