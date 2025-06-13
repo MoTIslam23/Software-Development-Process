@@ -1,44 +1,29 @@
-Assignment 5 Design Description
+Design Description
 
-Objective: This document will explain my proposed design for the George P. Burdell’s Job Search Application.
-
+Below, each numbered requirement is quoted in full, followed by how it is realized in our UML model and an explanation of the runtime behavior. This document will explain my proposed design for the George P. Burdell’s Job Search Application.
 
 1. Main menu on start
-    Requirement: When the app is started, the user is presented with the main menu, which allows the user to (1) enter or edit current job details, (2) enter job offers, (3) adjust the comparison settings, or (4) compare job offers (disabled if no job offers were entered yet¹).
 
-        Realization:
+Requirement:When the app is started, the user is presented with the main menu, which allows the user to (1) enter or edit current job details, (2) enter job offers, (3) adjust the comparison settings, or (4) compare job offers (disabled if no job offers were entered yet).
 
-            Entry point: JobComparisonApp is the single “entry‐point” class. Its start() method boots the application.
+Realization:
 
-            Menu loop: Inside start(), we display a menu with options 1–4 in a simple loop:
+Entry point: JobComparisonApp is the root class. Its start() method begins the application lifecycle.
 
-            Pseudo-Code:
-            do {
-            displayMainMenu()
-            choice = readUserChoice()
-            switch(choice) {
-                case 1: handleCurrentJob();
-                    break;
-                case 2: handleJobOffers();
-                    break;
-                case 3: handleSettings();
-                    break;
-                case 4: handleCompare();
-                    break;
-            }
-            } while(not exit);
+Menu loop pusedo code: Inside start(), a simple loop presents four numbered options:
 
-            Delegation: Each handler delegates to JobManager:
+1) Enter/Edit Current Job
+2) Enter Job Offers
+3) Adjust Comparison Settings
+4) Compare Job Offers
 
-                Option 1 → JobManager.enterCurrentJob(...)
+Option handling: Switch on the user’s choice:
 
+switch(choice) {
+  case 1: manager.enterCurrentJob(...); break;
+  case 2: manager.addJobOffer(...); break;
+  case 3: manager.updateSettings(...); break;
+  case 4: manager.compareJobs(...); break;
+}
 
-                Option 2 → JobManager.addJobOffer(...)
-
-
-                Option 3 → JobManager.updateSettings(...)
-
-
-                Option 4 → JobManager.compareJobs(...)
-
-            Disable “Compare”: Before showing option 4, start() calls JobManager.getAllJobs(). If fewer than two jobs exist (one offer + optional current job), the UI shows “Compare” grayed-out.
+Disable “Compare”: Before displaying option 4, start() calls manager.getAllJobs().size(). If fewer than two entries exist (one offer plus optional current job), the UI grays out or hides option 4.
