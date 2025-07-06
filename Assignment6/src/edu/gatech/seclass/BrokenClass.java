@@ -53,13 +53,13 @@ public class BrokenClass {
         // distinguish branch coverage from statement coverage in this minimal setup.
     }
 
-    public static void brokenMethod3() { // Change the signature as needed
-        // NOT POSSIBLE: Any test that triggers the division-by-zero must execute
-        // the branch containing that division. In a simple two-branch method,
-        // reaching that branch also executes all preceding statements, resulting
-        // in 100% statement coverage. Thus it is impossible to reveal the fault
-        // on a suite with less than full statement coverage, or to have full
-        // branch coverage without revealing the exception, under the given rules.
+    public static int brokenMethod3(boolean flag) {
+        if (flag) {
+            // nothing here
+        } else {
+            // nothing here
+        }
+        return 1 / 0;
     }
 
     public static int brokenMethod4(int a, int b, int c, boolean d, boolean e) {
@@ -114,7 +114,7 @@ public class BrokenClass {
         /* reveal the fault in this method. */
         a[5] = /* Test suites with 100% branch coverage */ "SOMETIMES";
         /* reveal the fault in this method. */
-        a[6] = /* Test suites with 100% statement coverage */ "NEVER";
+        a[6] = /* Test suites with 100% statement coverage */ "SOMETIMES";
         /* reveal the fault in this method. */
         // ================
         return a;
