@@ -55,9 +55,7 @@ public class BrokenClass {
 
     public static int brokenMethod3(boolean flag) {
         if (flag) {
-            // nothing here
         } else {
-            // nothing here
         }
         return 1 / 0;
     }

@@ -10,11 +10,13 @@ public class BrokenClassTestBC3 {
 
     @Test
     public void testFlagTrue() {
+        // Executes the 'then' branch; uncaught ArithmeticException expected. 50% Branch Coverage
         BrokenClass.brokenMethod3(true);
     }
 
     @Test
     public void testFlagFalse() {
+        // Executes the 'else' branch; uncaught ArithmeticException expected. 50% Branch Coverage
         BrokenClass.brokenMethod3(false);
     }
 }
