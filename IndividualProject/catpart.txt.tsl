@@ -1,3 +1,4 @@
+
 Test Case 1  		<error>
    Skip option :  -s 2
 
@@ -612,3 +613,4 @@ Test Case 82 		(Key = 2.1.2.3.4.)
    Replace option     :  -r old new -g
    Line modification  :  -t 10
    Input file         :  txt
+
