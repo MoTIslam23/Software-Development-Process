@@ -1,0 +1,37 @@
+# Category-partition specification for `transformtxt`
+
+# 1. Remove empty lines flag (-x)
+Remove empty lines:
+    no -x.                   [property NoRemoveEmpty]
+    -x.                      [property RemoveEmpty]
+
+# 2. Skip option (-s)
+Skip option:
+    no -s.                   [property NoSkip]
+    -s 0.                    [if NoRemoveEmpty] [property SkipEven SkipOdd]
+    -s 2.                    [error]
+    -s a.                    [error]
+
+# 3. Replace option (integrates -r and -g)
+Replace option:
+    no -r.                   [property NoReplace]
+    -r old new -g.          [property ReplaceGlobal]
+    -r old.                 [error]
+    -r "" new.              [error]
+    -r.                      [error]
+    -g.                      [error]
+
+# 4. Line modification (whitespace-all OR truncate)
+Line modification:
+    no -t/no -w.            [property NoLineMod]
+    -w all.                 [property WAll]
+    -t 10.                  [property Truncate]
+    -w unknown.             [error]
+    -t ABC.                 [error]
+    -t -1.                  [error]
+
+# 5. Input file scenarios
+Input file:
+    sample.txt.             [property File]
+    sample-empty.txt.       [property EmptyFile single]
+    no-file.                [error]
