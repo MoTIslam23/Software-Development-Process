@@ -70,6 +70,8 @@ public class MyMainTest {
         }
     }
 
+    private static final String NL = System.lineSeparator();
+
     /* ------------------------------- Test Cases ------------------------------- */
 
      @Test 
@@ -675,7 +677,7 @@ public class MyMainTest {
             getFileContent(in).lines()
                               .filter(l -> !l.isEmpty())
                               .map(l -> l.length()>10 ? l.substring(0,10) : l)
-                              .collect(Collectors.joining("\n"))
+                              .collect(Collectors.joining(NL))
             + System.lineSeparator(),
             capture.stdout()
         );
