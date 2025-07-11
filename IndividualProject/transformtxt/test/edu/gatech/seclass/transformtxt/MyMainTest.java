@@ -651,10 +651,18 @@ public class MyMainTest {
     @Test 
     public void transformtxtTest56() throws Exception {
         // Frame 56
-        Path txt = createFile(getFileContent(Path.of("sample.txt")), "txt");
-        Main.main(new String[]{ "-x","-w","all","txt" });
-        Assertions.assertTrue(capture.stderr().isEmpty());
-        Assertions.assertNotNull(capture.stdout());
+        String sample = Files.readString(Path.of("sample.txt"));
+        createFile(sample, "txt");
+        Main.main(new String[]{ "-x", "-w", "all", "txt" });
+        assertTrue(capture.stderr().isEmpty());
+        StringBuilder expected = new StringBuilder();
+        String nl = System.lineSeparator();
+        for (String line : sample.split(nl, -1)) {
+            if (!line.isEmpty()) {
+                expected.append(line.replaceAll("\\s+", "")).append(nl);
+            }
+        }
+        assertEquals(expected.toString(), capture.stdout());
     }
 
     @Test 
@@ -727,13 +735,16 @@ public class MyMainTest {
     @Test 
     public void transformtxtTest64() throws Exception {
         // Frame 64
-        Path in = createFile(getFileContent(createFile(Files.readString(Path.of("sample.txt")), "sample.txt")), "txt");
+        String sample = Files.readString(Path.of("sample.txt"));
+        createFile(sample, "txt");
         Main.main(new String[]{ "-x", "-w", "all", "txt" });
-        Assertions.assertTrue(capture.stderr().isEmpty());
-        Assertions.assertEquals(
-            getFileContent(in).replaceAll("\\s+", "") + System.lineSeparator(),
-            capture.stdout()
-        );
+        assertTrue(capture.stderr().isEmpty());
+        String expected = sample.lines()
+            .filter(l -> !l.isEmpty())
+            .map(l -> l.replaceAll("\\s+", ""))
+            .collect(Collectors.joining(System.lineSeparator()))
+            + System.lineSeparator();
+        assertEquals(expected, capture.stdout());
     }
 
     @Test 
@@ -801,17 +812,18 @@ public class MyMainTest {
     @Test 
     public void transformtxtTest70() throws Exception {
         // Frame 70
-        Path in = createFile(getFileContent(createFile(Files.readString(Path.of("sample.txt")), "sample.txt")), "txt");
+        String sample = Files.readString(Path.of("sample.txt"));
+        createFile(sample, "txt");
         Main.main(new String[]{ "-x", "-t", "10", "txt" });
-        Assertions.assertTrue(capture.stderr().isEmpty());
-        Assertions.assertEquals(
-            getFileContent(in).lines()
-                              .filter(l -> !l.isEmpty())
-                              .map(l -> l.length()>10 ? l.substring(0,10) : l)
-                              .collect(Collectors.joining(NL))
-            + System.lineSeparator(),
-            capture.stdout()
-        );
+        assertTrue(capture.stderr().isEmpty());
+        StringBuilder expected = new StringBuilder();
+        String nl = System.lineSeparator();
+        for (String line : sample.split(nl, -1)) {
+            if (!line.isEmpty()) {
+                expected.append(line.length() > 10 ? line.substring(0, 10) : line).append(nl);
+            }
+        }
+        assertEquals(expected.toString(), capture.stdout());
     }
 
     @Test 
@@ -852,14 +864,16 @@ public class MyMainTest {
     @Test 
     public void transformtxtTest74() throws Exception {
         // Frame 74
-        Path in = createFile(getFileContent(createFile(Files.readString(Path.of("sample.txt")), "sample.txt")), "txt");
-        Main.main(new String[]{ "-x", "-r", "old", "new", "-g", "txt" });
-        Assertions.assertTrue(capture.stderr().isEmpty());
-        Assertions.assertEquals(
-            getFileContent(in).replace("old","new")
-                              + System.lineSeparator(),
-            capture.stdout()
-        );
+        String sample = Files.readString(Path.of("sample.txt"));
+        createFile(sample, "txt");
+        Main.main(new String[]{ "-x","-r","old","new","-g","txt" });
+        assertTrue(capture.stderr().isEmpty());
+        String expected = sample.lines()
+            .filter(l -> !l.isEmpty())
+            .map(l -> l.replace("old","new"))
+            .collect(Collectors.joining(System.lineSeparator()))
+            + System.lineSeparator();
+        assertEquals(expected, capture.stdout());
     }
 
     @Test 
@@ -879,15 +893,18 @@ public class MyMainTest {
     @Test 
     public void transformtxtTest76() throws Exception {
         // Frame 76
-        Path in = createFile(getFileContent(createFile(Files.readString(Path.of("sample.txt")), "sample.txt")), "txt");
+        String sample = Files.readString(Path.of("sample.txt"));
+        createFile(sample, "txt");
         Main.main(new String[]{ "-x", "-r", "old", "new", "-g", "-w", "all", "txt" });
-        Assertions.assertTrue(capture.stderr().isEmpty());
-        Assertions.assertEquals(
-            getFileContent(in).replace("old","new")
-                              .replaceAll("\\s+","")
-                              + System.lineSeparator(),
-            capture.stdout()
-        );
+        assertTrue(capture.stderr().isEmpty());
+        StringBuilder expected = new StringBuilder();
+        String nl = System.lineSeparator();
+        for (String line : sample.split(nl, -1)) {
+            if (!line.isEmpty()) {
+                expected.append(line.replace("old", "new").replaceAll("\\s+", "")).append(nl);
+            }
+        }
+        assertEquals(expected.toString(), capture.stdout());
     }
 
     @Test 
@@ -932,17 +949,19 @@ public class MyMainTest {
     @Test 
     public void transformtxtTest80() throws Exception {
         // Frame 80
-        Path in = createFile(getFileContent(createFile(Files.readString(Path.of("sample.txt")), "sample.txt")), "txt");
-        Main.main(new String[]{ "-x", "-r", "old", "new", "-g", "-t", "10", "txt" });
-        Assertions.assertTrue(capture.stderr().isEmpty());
-        Assertions.assertEquals(
-            getFileContent(in).replace("old","new")
-                              .lines()
-                              .map(l -> l.length()>10 ? l.substring(0,10) : l)
-                              .collect(Collectors.joining(NL))
-                              + System.lineSeparator(),
-            capture.stdout()
-        );
+        String sample = Files.readString(Path.of("sample.txt"));
+        createFile(sample, "txt");
+        Main.main(new String[]{ "-x","-r","old","new","-g","-t","10","txt" });
+        assertTrue(capture.stderr().isEmpty());
+        String expected = sample.lines()
+            .filter(l -> !l.isEmpty())
+            .map(l -> {
+                String r = l.replace("old","new");
+                return r.length() > 10 ? r.substring(0,10) : r;
+            })
+            .collect(Collectors.joining(System.lineSeparator()))
+            + System.lineSeparator();
+        assertEquals(expected, capture.stdout());
     }
 
     @Test 
