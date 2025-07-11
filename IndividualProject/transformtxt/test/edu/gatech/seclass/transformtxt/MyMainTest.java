@@ -401,10 +401,19 @@ public class MyMainTest {
     @Test 
     public void transformtxtTest34() throws Exception {
         // Frame 34
-        Path txt = createFile(getFileContent(Path.of("sample.txt")), "txt");
+        String sample = Files.readString(Path.of("sample.txt"));
+        createFile(sample, "txt");
         Main.main(new String[]{ "-r","old","new","-g","-t","10","txt" });
-        Assertions.assertTrue(capture.stderr().isEmpty());
-        Assertions.assertNotNull(capture.stdout());
+        assertTrue(capture.stderr().isEmpty());
+        StringBuilder expected = new StringBuilder();
+        String nl = System.lineSeparator();
+        for (String line : sample.split(nl, -1)) {
+            String repl = line.replace("old", "new");
+            if (repl.length() > 10) expected.append(repl, 0, 10);
+            else expected.append(repl);
+            expected.append(nl);
+        }
+        assertEquals(expected.toString(), capture.stdout());
     }
 
     @Test 
@@ -419,10 +428,17 @@ public class MyMainTest {
     @Test 
     public void transformtxtTest36() throws Exception {
         // Frame 36
-        Path txt = createFile(getFileContent(Path.of("sample.txt")), "txt");
-        Main.main(new String[]{ "-s","0","txt" });
-        Assertions.assertTrue(capture.stderr().isEmpty());
-        Assertions.assertNotNull(capture.stdout());
+        String sample = Files.readString(Path.of("sample.txt"));
+        createFile(sample, "txt");
+        Main.main(new String[]{ "-s", "0", "txt" });
+        assertTrue(capture.stderr().isEmpty());
+        String[] lines = sample.split(System.lineSeparator(), -1);
+        StringBuilder expected = new StringBuilder();
+        String nl = System.lineSeparator();
+        for (int i = 0; i < lines.length; i++) {
+            if (i % 2 != 0) expected.append(lines[i]).append(nl);
+        }
+        assertEquals(expected.toString(), capture.stdout());
     }
 
     @Test 
@@ -473,10 +489,19 @@ public class MyMainTest {
     @Test 
     public void transformtxtTest42() throws Exception {
         // Frame 42
-        Path txt = createFile(getFileContent(Path.of("sample.txt")), "txt");
-        Main.main(new String[]{ "-s","0","-w","all","txt" });
-        Assertions.assertTrue(capture.stderr().isEmpty());
-        Assertions.assertNotNull(capture.stdout());
+        String sample = Files.readString(Path.of("sample.txt"));
+        createFile(sample, "txt");
+        Main.main(new String[]{ " -s", "0", "-w", "all", "txt" });
+        assertTrue(capture.stderr().isEmpty());
+        String[] lines = sample.split(System.lineSeparator(), -1);
+        StringBuilder expected = new StringBuilder();
+        String nl = System.lineSeparator();
+        for (int i = 0; i < lines.length; i++) {
+            if (i % 2 != 0) {
+                expected.append(lines[i].replaceAll("\\s+", "")).append(nl);
+            }
+        }
+        assertEquals(expected.toString(), capture.stdout());
     }
 
     @Test 
@@ -491,10 +516,20 @@ public class MyMainTest {
     @Test 
     public void transformtxtTest44() throws Exception {
         // Frame 44
-        Path txt = createFile(getFileContent(Path.of("sample.txt")), "txt");
-        Main.main(new String[]{ "-s","0","-t","10","txt" });
-        Assertions.assertTrue(capture.stderr().isEmpty());
-        Assertions.assertNotNull(capture.stdout());
+        String sample = Files.readString(Path.of("sample.txt"));
+        createFile(sample, "txt");
+        Main.main(new String[]{ "-s", "0", "-t", "10", "txt" });
+        assertTrue(capture.stderr().isEmpty());
+        StringBuilder expected = new StringBuilder();
+        String nl = System.lineSeparator();
+        String[] lines = sample.split(nl, -1);
+        for (int i = 0; i < lines.length; i++) {
+            if (i % 2 != 0) {
+                String line = lines[i];
+                expected.append(line.length() > 10 ? line.substring(0, 10) : line).append(nl);
+            }
+        }
+        assertEquals(expected.toString(), capture.stdout());
     }
 
     @Test 
@@ -545,10 +580,19 @@ public class MyMainTest {
     @Test 
     public void transformtxtTest50() throws Exception {
         // Frame 50
-        Path txt = createFile(getFileContent(Path.of("sample.txt")), "txt");
-        Main.main(new String[]{ "-s","0","-r","old","new","-g","txt" });
-        Assertions.assertTrue(capture.stderr().isEmpty());
-        Assertions.assertNotNull(capture.stdout());
+        String sample = Files.readString(Path.of("sample.txt"));
+        createFile(sample, "txt");
+        Main.main(new String[]{ "-s", "0", "-r", "old", "new", "-g", "txt" });
+        assertTrue(capture.stderr().isEmpty());
+        StringBuilder expected = new StringBuilder();
+        String nl = System.lineSeparator();
+        String[] lines = sample.split(nl, -1);
+        for (int i = 0; i < lines.length; i++) {
+            if (i % 2 != 0) {
+                expected.append(lines[i].replace("old", "new")).append(nl);
+            }
+        }
+        assertEquals(expected.toString(), capture.stdout());
     }
 
     @Test 
@@ -581,10 +625,18 @@ public class MyMainTest {
     @Test 
     public void transformtxtTest54() throws Exception {
         // Frame 54
-        Path txt = createFile(getFileContent(Path.of("sample.txt")), "txt");
-        Main.main(new String[]{ "-x","txt" });
-        Assertions.assertTrue(capture.stderr().isEmpty());
-        Assertions.assertNotNull(capture.stdout());
+        String sample = Files.readString(Path.of("sample.txt"));
+        createFile(sample, "txt");
+        Main.main(new String[]{ "-x", "txt" });
+        assertTrue(capture.stderr().isEmpty());
+        StringBuilder expected = new StringBuilder();
+        String nl = System.lineSeparator();
+        for (String line : sample.split(nl, -1)) {
+            if (!line.isEmpty()) {
+                expected.append(line).append(nl);
+            }
+        }
+        assertEquals(expected.toString(), capture.stdout());
     }
 
     @Test 
