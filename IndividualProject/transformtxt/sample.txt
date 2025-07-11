@@ -1,0 +1,16 @@
+#!@$  123 abc
+
+	This line is	tab-indented
+
+Trailing spaces here    
+
+Mix: abc123!@#   $%^ &*()
+     
+
+-----====      *****
+
+The quick brown fox jumps over the lazy dog.
+1234567890
+.,;:'"[]{}()<>/?\|`~
+Word		Word   Word
+
