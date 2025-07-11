@@ -186,7 +186,7 @@ public class MyMainTest {
 
     @Test 
     public void transformtxtTest14() throws Exception {
-        // Frame 15
+        // Frame 14
         String sample = Files.readString(Path.of("sample.txt"));
         createFile(sample, "txt");
         Main.main(new String[]{ "txt" });
@@ -225,10 +225,16 @@ public class MyMainTest {
     @Test 
     public void transformtxtTest18() throws Exception {
         // Frame 18
-        Path txt = createFile(getFileContent(Path.of("sample.txt")), "txt");
-        Main.main(new String[]{ "-w","all","txt" });
-        Assertions.assertTrue(capture.stderr().isEmpty());
-        Assertions.assertNotNull(capture.stdout());
+      String sample = Files.readString(Path.of("sample.txt"));
+      createFile(sample, "txt");
+      Main.main(new String[]{ "-w", "all", "txt" });
+      assertTrue(capture.stderr().isEmpty());
+      StringBuilder expected = new StringBuilder();
+      String nl = System.lineSeparator();
+      for (String line : sample.split(nl, -1)) {
+          expected.append(line.replaceAll("\\s+", "")).append(nl);
+      }
+      assertEquals(expected.toString(), capture.stdout());
     }
 
     @Test 
@@ -261,10 +267,27 @@ public class MyMainTest {
     @Test 
     public void transformtxtTest22() throws Exception {
         // Frame 22
-        Path txt = createFile(getFileContent(Path.of("sample.txt")), "txt");
-        Main.main(new String[]{ "-t","10","txt" });
-        Assertions.assertTrue(capture.stderr().isEmpty());
-        Assertions.assertNotNull(capture.stdout());
+        String sample = Files.readString(Path.of("sample.txt"));
+
+        createFile(sample, "txt");
+
+        Main.main(new String[]{ "-t", "10", "txt" });
+
+        assertTrue(capture.stderr().isEmpty(),
+            () -> "Expected no stderr but got:\n" + capture.stderr());
+
+        StringBuilder expected = new StringBuilder();
+        String nl = System.lineSeparator();
+        for (String line : sample.split(nl, -1)) {
+            if (line.length() > 10) {
+                expected.append(line, 0, 10);
+            } else {
+                expected.append(line);
+            }
+            expected.append(nl);
+    }
+
+    assertEquals(expected.toString(), capture.stdout());
     }
 
     @Test 
