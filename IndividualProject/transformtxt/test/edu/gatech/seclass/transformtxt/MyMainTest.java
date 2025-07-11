@@ -183,10 +183,16 @@ public class MyMainTest {
     @Test 
     public void transformtxtTest14() throws Exception {
         // Frame 14: txt
-        Path txt = createFile(getFileContent(Path.of("sample.txt")), "txt");
+        String orig = getFileContent("sample.txt");
+        Path in = createFile(orig, "txt");
+        // 2) run with that alias
         Main.main(new String[]{ "txt" });
-        Assertions.assertTrue(capture.stderr().isEmpty());
-        Assertions.assertNotNull(capture.stdout());
+        // 3) no errors on stderr
+        assertTrue(capture.stderr().isEmpty(), 
+            () -> "Expected no stderr but got: " + capture.stderr());
+        // 4) stdout must be exactly the original + one line‐sep
+        String expected = orig + System.lineSeparator();
+        assertEquals(expected, capture.stdout());
     }
 
     @Test 
@@ -693,7 +699,7 @@ public class MyMainTest {
             getFileContent(in).lines()
                               .filter(l -> !l.isEmpty())
                               .map(l -> l.length()>10 ? l.substring(0,10) : l)
-                              .collect(Collectors.joining("\n"))
+                              .collect(Collectors.joining(NL))
             + System.lineSeparator(),
             capture.stdout()
         );
@@ -718,7 +724,7 @@ public class MyMainTest {
             getFileContent(in).lines()
                               .filter(l -> !l.isEmpty())
                               .map(l -> l.length()>10 ? l.substring(0,10) : l)
-                              .collect(Collectors.joining("\n"))
+                              .collect(Collectors.joining(NL))
             + System.lineSeparator(),
             capture.stdout()
         );
@@ -833,7 +839,7 @@ public class MyMainTest {
             getFileContent(in).replace("old","new")
                               .lines()
                               .map(l -> l.length()>10 ? l.substring(0,10) : l)
-                              .collect(Collectors.joining("\n"))
+                              .collect(Collectors.joining(NL))
                               + System.lineSeparator(),
             capture.stdout()
         );
@@ -849,7 +855,7 @@ public class MyMainTest {
             getFileContent(in).replace("old","new")
                               .lines()
                               .map(l -> l.length()>10 ? l.substring(0,10) : l)
-                              .collect(Collectors.joining("\n"))
+                              .collect(Collectors.joining(NL))
                               + System.lineSeparator(),
             capture.stdout()
         );
@@ -874,7 +880,7 @@ public class MyMainTest {
             getFileContent(in).replace("old","new")
                               .lines()
                               .map(l -> l.length()>10 ? l.substring(0,10) : l)
-                              .collect(Collectors.joining("\n"))
+                              .collect(Collectors.joining(NL))
                               + System.lineSeparator(),
             capture.stdout()
         );
