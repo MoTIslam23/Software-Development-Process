@@ -273,8 +273,7 @@ public class MyMainTest {
 
         Main.main(new String[]{ "-t", "10", "txt" });
 
-        assertTrue(capture.stderr().isEmpty(),
-            () -> "Expected no stderr but got:\n" + capture.stderr());
+        assertTrue(capture.stderr().isEmpty());
 
         StringBuilder expected = new StringBuilder();
         String nl = System.lineSeparator();
@@ -302,10 +301,13 @@ public class MyMainTest {
     @Test 
     public void transformtxtTest24() throws Exception {
         // Frame 24
-        Path txt = createFile(getFileContent(Path.of("sample.txt")), "txt");
-        Main.main(new String[]{ "-r","old","new","-g","txt" });
-        Assertions.assertTrue(capture.stderr().isEmpty());
-        Assertions.assertNotNull(capture.stdout());
+        String content = Files.readString(Path.of("sample.txt"));
+        createFile(content, "txt");
+        Main.main(new String[]{ "-r", "old", "new", "-g", "txt" });
+        assertTrue(capture.stderr().isEmpty());
+        String out = capture.stdout();
+        assertFalse(out.contains("old"));
+        assertTrue(out.contains("new"));
     }
 
     @Test 
@@ -356,10 +358,17 @@ public class MyMainTest {
     @Test 
     public void transformtxtTest30() throws Exception {
         // Frame 30
-        Path txt = createFile(getFileContent(Path.of("sample.txt")), "txt");
+        String sample = Files.readString(Path.of("sample.txt"));
+        createFile(sample, "txt");
         Main.main(new String[]{ "-r","old","new","-g","-w","all","txt" });
-        Assertions.assertTrue(capture.stderr().isEmpty());
-        Assertions.assertNotNull(capture.stdout());
+        assertTrue(capture.stderr().isEmpty());
+        StringBuilder expected = new StringBuilder();
+        String nl = System.lineSeparator();
+        for (String line : sample.split(nl, -1)) {
+            String repl = line.replace("old", "new");
+            expected.append(repl.replaceAll("\\s+", "")).append(nl);
+        }
+        assertEquals(expected.toString(), capture.stdout());
     }
 
     @Test 
