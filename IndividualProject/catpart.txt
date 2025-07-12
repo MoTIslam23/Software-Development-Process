@@ -1,37 +1,53 @@
-# Category-partition specification for `transformtxt`
+# Establishes properties ussed in program implementation
 
-# 1. Remove empty lines flag (-x)
-Remove empty lines:
-    no -x.                   [property NoRemoveEmpty]
-    -x.                      [property RemoveEmpty]
+Existence conditions:
+    file_exists.            [property input_available]
+    no_file_exists.         [error]
 
-# 2. Skip option (-s)
-Skip option:
-    no -s.                   [property NoSkip]
-    -s 0.                    [if NoRemoveEmpty] [property SkipEven SkipOdd]
-    -s 2.                    [error]
-    -s a.                    [error]
+File info:
+    file_is_empty.         [if input_available] [property zero_lines]
+    content_with_eol.      [if input_available] [property lines_present]
+    content_without_eol.   [if input_available] [error]
 
-# 3. Replace option (integrates -r and -g)
-Replace option:
-    no -r.                   [property NoReplace]
-    -r old new -g.          [property ReplaceGlobal]
-    -r old.                 [error]
-    -r "" new.              [error]
-    -r.                      [error]
-    -g.                      [error]
+Line info:
+    standard.          [if lines_present]
+    blanks.            [if lines_present] [property blank_lines]
+    whitespace.        [if lines_present] [property whitespace_detected]
+    substrings.        [if lines_present] [property substrings_detected]
 
-# 4. Line modification (whitespace-all OR truncate)
-Line modification:
-    no -t/no -w.            [property NoLineMod]
-    -w all.                 [property WAll]
-    -t 10.                  [property Truncate]
-    -w unknown.             [error]
-    -t ABC.                 [error]
-    -t -1.                  [error]
+# options
+  -s:
+    none.
+    zero.            [if lines_present]
+    one.             [if lines_present]
+    bad_param.       [error]
 
-# 5. Input file scenarios
-Input file:
-    sample.txt.             [property File]
-    sample-empty.txt.       [property EmptyFile single]
-    no-file.                [error]
+  -t:
+    none.
+    extremes.        [if lines_present] [property max_length]
+    mid.             [if lines_present] [property mid_length]
+    bad_param.       [error]
+
+  -w:
+    none.
+    edges.           [if !(max_length || mid_length) && whitespace_detected] [property edge_trim]
+    all.             [if !(max_length || mid_length) && whitespace_detected] [property full_trim]
+    bad_param.       [error]
+
+  -r:
+    none.
+    valid_replace.   [if substrings_detected] [property replace_active]
+    bad_param.       [error]
+
+  -x:
+    no_strip.
+    strip_blanks.    [if blank_lines]
+
+  -g:
+    none.
+    global.          [if replace_active && substrings_detected] [property global_replace]
+    both.            [if replace_active && substrings_detected && blank_lines] [property global_and_strip]
+
+  Option repetition:
+    none. [single]
+    repeats_all_combos_and_flags.  [if lines_present || replace_active || edge_trim || full_trim || max_length || mid_length] [single]

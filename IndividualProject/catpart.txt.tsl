@@ -1,616 +1,942 @@
 
 Test Case 1  		<error>
-   Skip option :  -s 2
+   Existence conditions :  no_file_exists
 
 
-Test Case 2  		<error>
-   Skip option :  -s a
+Test Case 2  		<error>  (follows [if])
+   File info :  content_without_eol
 
 
 Test Case 3  		<error>
-   Replace option :  -r old
+   -s :  bad_param
 
 
 Test Case 4  		<error>
-   Replace option :  -r "" new
+   -t :  bad_param
 
 
 Test Case 5  		<error>
-   Replace option :  -r
+   -w :  bad_param
 
 
 Test Case 6  		<error>
-   Replace option :  -g
+   -r :  bad_param
+
+
+Test Case 7  		<single>
+   Option repetition :  none
+
+
+Test Case 8  		<single>  (follows [if])
+   Option repetition :  repeats_all_combos_and_flags
+
+
+Test Case 9  		(Key = 1.1.0.1.1.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  file_is_empty
+   Line info            :  <n/a>
+   -s                   :  none
+   -t                   :  none
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 10 		(Key = 1.2.1.1.1.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  standard
+   -s                   :  none
+   -t                   :  none
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 11 		(Key = 1.2.1.1.2.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  standard
+   -s                   :  none
+   -t                   :  extremes
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 12 		(Key = 1.2.1.1.3.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  standard
+   -s                   :  none
+   -t                   :  mid
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 13 		(Key = 1.2.1.2.1.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  standard
+   -s                   :  zero
+   -t                   :  none
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 14 		(Key = 1.2.1.2.2.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  standard
+   -s                   :  zero
+   -t                   :  extremes
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 15 		(Key = 1.2.1.2.3.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  standard
+   -s                   :  zero
+   -t                   :  mid
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
 
-
-Test Case 7  		<error>
-   Line modification :  -w unknown
-
-
-Test Case 8  		<error>
-   Line modification :  -t ABC
-
-
-Test Case 9  		<error>
-   Line modification :  -t -1
-
-
-Test Case 10 		<error>
-   Input file :  no-file
-
-
-Test Case 11 		(Key = 1.1.1.1.1.)
-   Remove empty lines :  no -x
-   Skip option        :  no -s
-   Replace option     :  no -r
-   Line modification  :  no -t/no -w
-   Input file         :  sample
-
-
-Test Case 12 		(Key = 1.1.1.1.2.)
-   Remove empty lines :  no -x
-   Skip option        :  no -s
-   Replace option     :  no -r
-   Line modification  :  no -t/no -w
-   Input file         :  txt
-
-
-Test Case 13 		(Key = 1.1.1.1.3.)
-   Remove empty lines :  no -x
-   Skip option        :  no -s
-   Replace option     :  no -r
-   Line modification  :  no -t/no -w
-   Input file         :  sample-empty
-
-
-Test Case 14 		(Key = 1.1.1.1.4.)
-   Remove empty lines :  no -x
-   Skip option        :  no -s
-   Replace option     :  no -r
-   Line modification  :  no -t/no -w
-   Input file         :  txt
-
-
-Test Case 15 		(Key = 1.1.1.2.1.)
-   Remove empty lines :  no -x
-   Skip option        :  no -s
-   Replace option     :  no -r
-   Line modification  :  -w all
-   Input file         :  sample
-
-
-Test Case 16 		(Key = 1.1.1.2.2.)
-   Remove empty lines :  no -x
-   Skip option        :  no -s
-   Replace option     :  no -r
-   Line modification  :  -w all
-   Input file         :  txt
-
-
-Test Case 17 		(Key = 1.1.1.2.3.)
-   Remove empty lines :  no -x
-   Skip option        :  no -s
-   Replace option     :  no -r
-   Line modification  :  -w all
-   Input file         :  sample-empty
-
-
-Test Case 18 		(Key = 1.1.1.2.4.)
-   Remove empty lines :  no -x
-   Skip option        :  no -s
-   Replace option     :  no -r
-   Line modification  :  -w all
-   Input file         :  txt
-
-
-Test Case 19 		(Key = 1.1.1.3.1.)
-   Remove empty lines :  no -x
-   Skip option        :  no -s
-   Replace option     :  no -r
-   Line modification  :  -t 10
-   Input file         :  sample
-
-
-Test Case 20 		(Key = 1.1.1.3.2.)
-   Remove empty lines :  no -x
-   Skip option        :  no -s
-   Replace option     :  no -r
-   Line modification  :  -t 10
-   Input file         :  txt
-
-
-Test Case 21 		(Key = 1.1.1.3.3.)
-   Remove empty lines :  no -x
-   Skip option        :  no -s
-   Replace option     :  no -r
-   Line modification  :  -t 10
-   Input file         :  sample-empty
-
-
-Test Case 22 		(Key = 1.1.1.3.4.)
-   Remove empty lines :  no -x
-   Skip option        :  no -s
-   Replace option     :  no -r
-   Line modification  :  -t 10
-   Input file         :  txt
-
-
-Test Case 23 		(Key = 1.1.2.1.1.)
-   Remove empty lines :  no -x
-   Skip option        :  no -s
-   Replace option     :  -r old new -g
-   Line modification  :  no -t/no -w
-   Input file         :  sample
-
-
-Test Case 24 		(Key = 1.1.2.1.2.)
-   Remove empty lines :  no -x
-   Skip option        :  no -s
-   Replace option     :  -r old new -g
-   Line modification  :  no -t/no -w
-   Input file         :  txt
-
-
-Test Case 25 		(Key = 1.1.2.1.3.)
-   Remove empty lines :  no -x
-   Skip option        :  no -s
-   Replace option     :  -r old new -g
-   Line modification  :  no -t/no -w
-   Input file         :  sample-empty
-
-
-Test Case 26 		(Key = 1.1.2.1.4.)
-   Remove empty lines :  no -x
-   Skip option        :  no -s
-   Replace option     :  -r old new -g
-   Line modification  :  no -t/no -w
-   Input file         :  txt
-
-
-Test Case 27 		(Key = 1.1.2.2.1.)
-   Remove empty lines :  no -x
-   Skip option        :  no -s
-   Replace option     :  -r old new -g
-   Line modification  :  -w all
-   Input file         :  sample
-
-
-Test Case 28 		(Key = 1.1.2.2.2.)
-   Remove empty lines :  no -x
-   Skip option        :  no -s
-   Replace option     :  -r old new -g
-   Line modification  :  -w all
-   Input file         :  txt
-
-
-Test Case 29 		(Key = 1.1.2.2.3.)
-   Remove empty lines :  no -x
-   Skip option        :  no -s
-   Replace option     :  -r old new -g
-   Line modification  :  -w all
-   Input file         :  sample-empty
-
-
-Test Case 30 		(Key = 1.1.2.2.4.)
-   Remove empty lines :  no -x
-   Skip option        :  no -s
-   Replace option     :  -r old new -g
-   Line modification  :  -w all
-   Input file         :  txt
-
-
-Test Case 31 		(Key = 1.1.2.3.1.)
-   Remove empty lines :  no -x
-   Skip option        :  no -s
-   Replace option     :  -r old new -g
-   Line modification  :  -t 10
-   Input file         :  sample
-
-
-Test Case 32 		(Key = 1.1.2.3.2.)
-   Remove empty lines :  no -x
-   Skip option        :  no -s
-   Replace option     :  -r old new -g
-   Line modification  :  -t 10
-   Input file         :  txt
-
-
-Test Case 33 		(Key = 1.1.2.3.3.)
-   Remove empty lines :  no -x
-   Skip option        :  no -s
-   Replace option     :  -r old new -g
-   Line modification  :  -t 10
-   Input file         :  sample-empty
-
-
-Test Case 34 		(Key = 1.1.2.3.4.)
-   Remove empty lines :  no -x
-   Skip option        :  no -s
-   Replace option     :  -r old new -g
-   Line modification  :  -t 10
-   Input file         :  txt
-
-
-Test Case 35 		(Key = 1.2.1.1.1.)
-   Remove empty lines :  no -x
-   Skip option        :  -s 0
-   Replace option     :  no -r
-   Line modification  :  no -t/no -w
-   Input file         :  sample
-
-
-Test Case 36 		(Key = 1.2.1.1.2.)
-   Remove empty lines :  no -x
-   Skip option        :  -s 0
-   Replace option     :  no -r
-   Line modification  :  no -t/no -w
-   Input file         :  txt
-
-
-Test Case 37 		(Key = 1.2.1.1.3.)
-   Remove empty lines :  no -x
-   Skip option        :  -s 0
-   Replace option     :  no -r
-   Line modification  :  no -t/no -w
-   Input file         :  sample-empty
-
-
-Test Case 38 		(Key = 1.2.1.1.4.)
-   Remove empty lines :  no -x
-   Skip option        :  -s 0
-   Replace option     :  no -r
-   Line modification  :  no -t/no -w
-   Input file         :  txt
-
-
-Test Case 39 		(Key = 1.2.1.2.1.)
-   Remove empty lines :  no -x
-   Skip option        :  -s 0
-   Replace option     :  no -r
-   Line modification  :  -w all
-   Input file         :  sample
-
-
-Test Case 40 		(Key = 1.2.1.2.2.)
-   Remove empty lines :  no -x
-   Skip option        :  -s 0
-   Replace option     :  no -r
-   Line modification  :  -w all
-   Input file         :  txt
-
-
-Test Case 41 		(Key = 1.2.1.2.3.)
-   Remove empty lines :  no -x
-   Skip option        :  -s 0
-   Replace option     :  no -r
-   Line modification  :  -w all
-   Input file         :  sample-empty
-
-
-Test Case 42 		(Key = 1.2.1.2.4.)
-   Remove empty lines :  no -x
-   Skip option        :  -s 0
-   Replace option     :  no -r
-   Line modification  :  -w all
-   Input file         :  txt
-
-
-Test Case 43 		(Key = 1.2.1.3.1.)
-   Remove empty lines :  no -x
-   Skip option        :  -s 0
-   Replace option     :  no -r
-   Line modification  :  -t 10
-   Input file         :  sample
-
-
-Test Case 44 		(Key = 1.2.1.3.2.)
-   Remove empty lines :  no -x
-   Skip option        :  -s 0
-   Replace option     :  no -r
-   Line modification  :  -t 10
-   Input file         :  txt
-
-
-Test Case 45 		(Key = 1.2.1.3.3.)
-   Remove empty lines :  no -x
-   Skip option        :  -s 0
-   Replace option     :  no -r
-   Line modification  :  -t 10
-   Input file         :  sample-empty
-
-
-Test Case 46 		(Key = 1.2.1.3.4.)
-   Remove empty lines :  no -x
-   Skip option        :  -s 0
-   Replace option     :  no -r
-   Line modification  :  -t 10
-   Input file         :  txt
-
-
-Test Case 47 		(Key = 1.2.2.1.1.)
-   Remove empty lines :  no -x
-   Skip option        :  -s 0
-   Replace option     :  -r old new -g
-   Line modification  :  no -t/no -w
-   Input file         :  sample
-
-
-Test Case 48 		(Key = 1.2.2.1.2.)
-   Remove empty lines :  no -x
-   Skip option        :  -s 0
-   Replace option     :  -r old new -g
-   Line modification  :  no -t/no -w
-   Input file         :  txt
-
-
-Test Case 49 		(Key = 1.2.2.1.3.)
-   Remove empty lines :  no -x
-   Skip option        :  -s 0
-   Replace option     :  -r old new -g
-   Line modification  :  no -t/no -w
-   Input file         :  sample-empty
-
-
-Test Case 50 		(Key = 1.2.2.1.4.)
-   Remove empty lines :  no -x
-   Skip option        :  -s 0
-   Replace option     :  -r old new -g
-   Line modification  :  no -t/no -w
-   Input file         :  txt
-
-
-Test Case 51 		(Key = 1.2.2.2.1.)
-   Remove empty lines :  no -x
-   Skip option        :  -s 0
-   Replace option     :  -r old new -g
-   Line modification  :  -w all
-   Input file         :  sample
-
-
-Test Case 52 		(Key = 1.2.2.2.2.)
-   Remove empty lines :  no -x
-   Skip option        :  -s 0
-   Replace option     :  -r old new -g
-   Line modification  :  -w all
-   Input file         :  txt
-
-
-Test Case 53 		(Key = 1.2.2.2.3.)
-   Remove empty lines :  no -x
-   Skip option        :  -s 0
-   Replace option     :  -r old new -g
-   Line modification  :  -w all
-   Input file         :  sample-empty
-
-
-Test Case 54 		(Key = 1.2.2.2.4.)
-   Remove empty lines :  no -x
-   Skip option        :  -s 0
-   Replace option     :  -r old new -g
-   Line modification  :  -w all
-   Input file         :  txt
-
-
-Test Case 55 		(Key = 1.2.2.3.1.)
-   Remove empty lines :  no -x
-   Skip option        :  -s 0
-   Replace option     :  -r old new -g
-   Line modification  :  -t 10
-   Input file         :  sample
-
-
-Test Case 56 		(Key = 1.2.2.3.2.)
-   Remove empty lines :  no -x
-   Skip option        :  -s 0
-   Replace option     :  -r old new -g
-   Line modification  :  -t 10
-   Input file         :  txt
-
-
-Test Case 57 		(Key = 1.2.2.3.3.)
-   Remove empty lines :  no -x
-   Skip option        :  -s 0
-   Replace option     :  -r old new -g
-   Line modification  :  -t 10
-   Input file         :  sample-empty
-
-
-Test Case 58 		(Key = 1.2.2.3.4.)
-   Remove empty lines :  no -x
-   Skip option        :  -s 0
-   Replace option     :  -r old new -g
-   Line modification  :  -t 10
-   Input file         :  txt
-
-
-Test Case 59 		(Key = 2.1.1.1.1.)
-   Remove empty lines :  -x
-   Skip option        :  no -s
-   Replace option     :  no -r
-   Line modification  :  no -t/no -w
-   Input file         :  sample
-
-
-Test Case 60 		(Key = 2.1.1.1.2.)
-   Remove empty lines :  -x
-   Skip option        :  no -s
-   Replace option     :  no -r
-   Line modification  :  no -t/no -w
-   Input file         :  txt
-
-
-Test Case 61 		(Key = 2.1.1.1.3.)
-   Remove empty lines :  -x
-   Skip option        :  no -s
-   Replace option     :  no -r
-   Line modification  :  no -t/no -w
-   Input file         :  sample-empty
-
-
-Test Case 62 		(Key = 2.1.1.1.4.)
-   Remove empty lines :  -x
-   Skip option        :  no -s
-   Replace option     :  no -r
-   Line modification  :  no -t/no -w
-   Input file         :  txt
-
-
-Test Case 63 		(Key = 2.1.1.2.1.)
-   Remove empty lines :  -x
-   Skip option        :  no -s
-   Replace option     :  no -r
-   Line modification  :  -w all
-   Input file         :  sample
-
-
-Test Case 64 		(Key = 2.1.1.2.2.)
-   Remove empty lines :  -x
-   Skip option        :  no -s
-   Replace option     :  no -r
-   Line modification  :  -w all
-   Input file         :  txt
-
-
-Test Case 65 		(Key = 2.1.1.2.3.)
-   Remove empty lines :  -x
-   Skip option        :  no -s
-   Replace option     :  no -r
-   Line modification  :  -w all
-   Input file         :  sample-empty
-
-
-Test Case 66 		(Key = 2.1.1.2.4.)
-   Remove empty lines :  -x
-   Skip option        :  no -s
-   Replace option     :  no -r
-   Line modification  :  -w all
-   Input file         :  txt
-
-
-Test Case 67 		(Key = 2.1.1.3.1.)
-   Remove empty lines :  -x
-   Skip option        :  no -s
-   Replace option     :  no -r
-   Line modification  :  -t 10
-   Input file         :  sample
-
-
-Test Case 68 		(Key = 2.1.1.3.2.)
-   Remove empty lines :  -x
-   Skip option        :  no -s
-   Replace option     :  no -r
-   Line modification  :  -t 10
-   Input file         :  txt
-
-
-Test Case 69 		(Key = 2.1.1.3.3.)
-   Remove empty lines :  -x
-   Skip option        :  no -s
-   Replace option     :  no -r
-   Line modification  :  -t 10
-   Input file         :  sample-empty
-
-
-Test Case 70 		(Key = 2.1.1.3.4.)
-   Remove empty lines :  -x
-   Skip option        :  no -s
-   Replace option     :  no -r
-   Line modification  :  -t 10
-   Input file         :  txt
-
-
-Test Case 71 		(Key = 2.1.2.1.1.)
-   Remove empty lines :  -x
-   Skip option        :  no -s
-   Replace option     :  -r old new -g
-   Line modification  :  no -t/no -w
-   Input file         :  sample
-
-
-Test Case 72 		(Key = 2.1.2.1.2.)
-   Remove empty lines :  -x
-   Skip option        :  no -s
-   Replace option     :  -r old new -g
-   Line modification  :  no -t/no -w
-   Input file         :  txt
-
-
-Test Case 73 		(Key = 2.1.2.1.3.)
-   Remove empty lines :  -x
-   Skip option        :  no -s
-   Replace option     :  -r old new -g
-   Line modification  :  no -t/no -w
-   Input file         :  sample-empty
-
-
-Test Case 74 		(Key = 2.1.2.1.4.)
-   Remove empty lines :  -x
-   Skip option        :  no -s
-   Replace option     :  -r old new -g
-   Line modification  :  no -t/no -w
-   Input file         :  txt
-
-
-Test Case 75 		(Key = 2.1.2.2.1.)
-   Remove empty lines :  -x
-   Skip option        :  no -s
-   Replace option     :  -r old new -g
-   Line modification  :  -w all
-   Input file         :  sample
-
-
-Test Case 76 		(Key = 2.1.2.2.2.)
-   Remove empty lines :  -x
-   Skip option        :  no -s
-   Replace option     :  -r old new -g
-   Line modification  :  -w all
-   Input file         :  txt
-
-
-Test Case 77 		(Key = 2.1.2.2.3.)
-   Remove empty lines :  -x
-   Skip option        :  no -s
-   Replace option     :  -r old new -g
-   Line modification  :  -w all
-   Input file         :  sample-empty
-
-
-Test Case 78 		(Key = 2.1.2.2.4.)
-   Remove empty lines :  -x
-   Skip option        :  no -s
-   Replace option     :  -r old new -g
-   Line modification  :  -w all
-   Input file         :  txt
-
-
-Test Case 79 		(Key = 2.1.2.3.1.)
-   Remove empty lines :  -x
-   Skip option        :  no -s
-   Replace option     :  -r old new -g
-   Line modification  :  -t 10
-   Input file         :  sample
-
-
-Test Case 80 		(Key = 2.1.2.3.2.)
-   Remove empty lines :  -x
-   Skip option        :  no -s
-   Replace option     :  -r old new -g
-   Line modification  :  -t 10
-   Input file         :  txt
-
-
-Test Case 81 		(Key = 2.1.2.3.3.)
-   Remove empty lines :  -x
-   Skip option        :  no -s
-   Replace option     :  -r old new -g
-   Line modification  :  -t 10
-   Input file         :  sample-empty
-
-
-Test Case 82 		(Key = 2.1.2.3.4.)
-   Remove empty lines :  -x
-   Skip option        :  no -s
-   Replace option     :  -r old new -g
-   Line modification  :  -t 10
-   Input file         :  txt
+Test Case 16 		(Key = 1.2.1.3.1.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  standard
+   -s                   :  one
+   -t                   :  none
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 17 		(Key = 1.2.1.3.2.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  standard
+   -s                   :  one
+   -t                   :  extremes
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 18 		(Key = 1.2.1.3.3.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  standard
+   -s                   :  one
+   -t                   :  mid
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 19 		(Key = 1.2.2.1.1.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  blanks
+   -s                   :  none
+   -t                   :  none
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 20 		(Key = 1.2.2.1.1.1.1.2.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  blanks
+   -s                   :  none
+   -t                   :  none
+   -w                   :  none
+   -r                   :  none
+   -x                   :  strip_blanks
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 21 		(Key = 1.2.2.1.2.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  blanks
+   -s                   :  none
+   -t                   :  extremes
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 22 		(Key = 1.2.2.1.2.1.1.2.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  blanks
+   -s                   :  none
+   -t                   :  extremes
+   -w                   :  none
+   -r                   :  none
+   -x                   :  strip_blanks
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 23 		(Key = 1.2.2.1.3.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  blanks
+   -s                   :  none
+   -t                   :  mid
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 24 		(Key = 1.2.2.1.3.1.1.2.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  blanks
+   -s                   :  none
+   -t                   :  mid
+   -w                   :  none
+   -r                   :  none
+   -x                   :  strip_blanks
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 25 		(Key = 1.2.2.2.1.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  blanks
+   -s                   :  zero
+   -t                   :  none
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 26 		(Key = 1.2.2.2.1.1.1.2.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  blanks
+   -s                   :  zero
+   -t                   :  none
+   -w                   :  none
+   -r                   :  none
+   -x                   :  strip_blanks
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 27 		(Key = 1.2.2.2.2.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  blanks
+   -s                   :  zero
+   -t                   :  extremes
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 28 		(Key = 1.2.2.2.2.1.1.2.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  blanks
+   -s                   :  zero
+   -t                   :  extremes
+   -w                   :  none
+   -r                   :  none
+   -x                   :  strip_blanks
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 29 		(Key = 1.2.2.2.3.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  blanks
+   -s                   :  zero
+   -t                   :  mid
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 30 		(Key = 1.2.2.2.3.1.1.2.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  blanks
+   -s                   :  zero
+   -t                   :  mid
+   -w                   :  none
+   -r                   :  none
+   -x                   :  strip_blanks
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 31 		(Key = 1.2.2.3.1.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  blanks
+   -s                   :  one
+   -t                   :  none
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 32 		(Key = 1.2.2.3.1.1.1.2.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  blanks
+   -s                   :  one
+   -t                   :  none
+   -w                   :  none
+   -r                   :  none
+   -x                   :  strip_blanks
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 33 		(Key = 1.2.2.3.2.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  blanks
+   -s                   :  one
+   -t                   :  extremes
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 34 		(Key = 1.2.2.3.2.1.1.2.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  blanks
+   -s                   :  one
+   -t                   :  extremes
+   -w                   :  none
+   -r                   :  none
+   -x                   :  strip_blanks
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 35 		(Key = 1.2.2.3.3.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  blanks
+   -s                   :  one
+   -t                   :  mid
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 36 		(Key = 1.2.2.3.3.1.1.2.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  blanks
+   -s                   :  one
+   -t                   :  mid
+   -w                   :  none
+   -r                   :  none
+   -x                   :  strip_blanks
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 37 		(Key = 1.2.3.1.1.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  whitespace
+   -s                   :  none
+   -t                   :  none
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 38 		(Key = 1.2.3.1.1.2.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  whitespace
+   -s                   :  none
+   -t                   :  none
+   -w                   :  edges
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 39 		(Key = 1.2.3.1.1.3.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  whitespace
+   -s                   :  none
+   -t                   :  none
+   -w                   :  all
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 40 		(Key = 1.2.3.1.2.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  whitespace
+   -s                   :  none
+   -t                   :  extremes
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 41 		(Key = 1.2.3.1.3.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  whitespace
+   -s                   :  none
+   -t                   :  mid
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 42 		(Key = 1.2.3.2.1.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  whitespace
+   -s                   :  zero
+   -t                   :  none
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 43 		(Key = 1.2.3.2.1.2.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  whitespace
+   -s                   :  zero
+   -t                   :  none
+   -w                   :  edges
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 44 		(Key = 1.2.3.2.1.3.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  whitespace
+   -s                   :  zero
+   -t                   :  none
+   -w                   :  all
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 45 		(Key = 1.2.3.2.2.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  whitespace
+   -s                   :  zero
+   -t                   :  extremes
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 46 		(Key = 1.2.3.2.3.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  whitespace
+   -s                   :  zero
+   -t                   :  mid
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 47 		(Key = 1.2.3.3.1.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  whitespace
+   -s                   :  one
+   -t                   :  none
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 48 		(Key = 1.2.3.3.1.2.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  whitespace
+   -s                   :  one
+   -t                   :  none
+   -w                   :  edges
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 49 		(Key = 1.2.3.3.1.3.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  whitespace
+   -s                   :  one
+   -t                   :  none
+   -w                   :  all
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 50 		(Key = 1.2.3.3.2.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  whitespace
+   -s                   :  one
+   -t                   :  extremes
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 51 		(Key = 1.2.3.3.3.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  whitespace
+   -s                   :  one
+   -t                   :  mid
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 52 		(Key = 1.2.4.1.1.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  substrings
+   -s                   :  none
+   -t                   :  none
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 53 		(Key = 1.2.4.1.1.1.2.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  substrings
+   -s                   :  none
+   -t                   :  none
+   -w                   :  none
+   -r                   :  valid_replace
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 54 		(Key = 1.2.4.1.1.1.2.1.2.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  substrings
+   -s                   :  none
+   -t                   :  none
+   -w                   :  none
+   -r                   :  valid_replace
+   -x                   :  no_strip
+   -g                   :  global
+   Option repetition    :  <n/a>
+
+
+Test Case 55 		(Key = 1.2.4.1.2.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  substrings
+   -s                   :  none
+   -t                   :  extremes
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 56 		(Key = 1.2.4.1.2.1.2.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  substrings
+   -s                   :  none
+   -t                   :  extremes
+   -w                   :  none
+   -r                   :  valid_replace
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 57 		(Key = 1.2.4.1.2.1.2.1.2.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  substrings
+   -s                   :  none
+   -t                   :  extremes
+   -w                   :  none
+   -r                   :  valid_replace
+   -x                   :  no_strip
+   -g                   :  global
+   Option repetition    :  <n/a>
+
+
+Test Case 58 		(Key = 1.2.4.1.3.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  substrings
+   -s                   :  none
+   -t                   :  mid
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 59 		(Key = 1.2.4.1.3.1.2.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  substrings
+   -s                   :  none
+   -t                   :  mid
+   -w                   :  none
+   -r                   :  valid_replace
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 60 		(Key = 1.2.4.1.3.1.2.1.2.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  substrings
+   -s                   :  none
+   -t                   :  mid
+   -w                   :  none
+   -r                   :  valid_replace
+   -x                   :  no_strip
+   -g                   :  global
+   Option repetition    :  <n/a>
+
+
+Test Case 61 		(Key = 1.2.4.2.1.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  substrings
+   -s                   :  zero
+   -t                   :  none
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 62 		(Key = 1.2.4.2.1.1.2.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  substrings
+   -s                   :  zero
+   -t                   :  none
+   -w                   :  none
+   -r                   :  valid_replace
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 63 		(Key = 1.2.4.2.1.1.2.1.2.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  substrings
+   -s                   :  zero
+   -t                   :  none
+   -w                   :  none
+   -r                   :  valid_replace
+   -x                   :  no_strip
+   -g                   :  global
+   Option repetition    :  <n/a>
+
+
+Test Case 64 		(Key = 1.2.4.2.2.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  substrings
+   -s                   :  zero
+   -t                   :  extremes
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 65 		(Key = 1.2.4.2.2.1.2.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  substrings
+   -s                   :  zero
+   -t                   :  extremes
+   -w                   :  none
+   -r                   :  valid_replace
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 66 		(Key = 1.2.4.2.2.1.2.1.2.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  substrings
+   -s                   :  zero
+   -t                   :  extremes
+   -w                   :  none
+   -r                   :  valid_replace
+   -x                   :  no_strip
+   -g                   :  global
+   Option repetition    :  <n/a>
+
+
+Test Case 67 		(Key = 1.2.4.2.3.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  substrings
+   -s                   :  zero
+   -t                   :  mid
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 68 		(Key = 1.2.4.2.3.1.2.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  substrings
+   -s                   :  zero
+   -t                   :  mid
+   -w                   :  none
+   -r                   :  valid_replace
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 69 		(Key = 1.2.4.2.3.1.2.1.2.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  substrings
+   -s                   :  zero
+   -t                   :  mid
+   -w                   :  none
+   -r                   :  valid_replace
+   -x                   :  no_strip
+   -g                   :  global
+   Option repetition    :  <n/a>
+
+
+Test Case 70 		(Key = 1.2.4.3.1.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  substrings
+   -s                   :  one
+   -t                   :  none
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 71 		(Key = 1.2.4.3.1.1.2.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  substrings
+   -s                   :  one
+   -t                   :  none
+   -w                   :  none
+   -r                   :  valid_replace
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 72 		(Key = 1.2.4.3.1.1.2.1.2.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  substrings
+   -s                   :  one
+   -t                   :  none
+   -w                   :  none
+   -r                   :  valid_replace
+   -x                   :  no_strip
+   -g                   :  global
+   Option repetition    :  <n/a>
+
+
+Test Case 73 		(Key = 1.2.4.3.2.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  substrings
+   -s                   :  one
+   -t                   :  extremes
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 74 		(Key = 1.2.4.3.2.1.2.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  substrings
+   -s                   :  one
+   -t                   :  extremes
+   -w                   :  none
+   -r                   :  valid_replace
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 75 		(Key = 1.2.4.3.2.1.2.1.2.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  substrings
+   -s                   :  one
+   -t                   :  extremes
+   -w                   :  none
+   -r                   :  valid_replace
+   -x                   :  no_strip
+   -g                   :  global
+   Option repetition    :  <n/a>
+
+
+Test Case 76 		(Key = 1.2.4.3.3.1.1.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  substrings
+   -s                   :  one
+   -t                   :  mid
+   -w                   :  none
+   -r                   :  none
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 77 		(Key = 1.2.4.3.3.1.2.1.1.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  substrings
+   -s                   :  one
+   -t                   :  mid
+   -w                   :  none
+   -r                   :  valid_replace
+   -x                   :  no_strip
+   -g                   :  none
+   Option repetition    :  <n/a>
+
+
+Test Case 78 		(Key = 1.2.4.3.3.1.2.1.2.0.)
+   Existence conditions :  file_exists
+   File info            :  content_with_eol
+   Line info            :  substrings
+   -s                   :  one
+   -t                   :  mid
+   -w                   :  none
+   -r                   :  valid_replace
+   -x                   :  no_strip
+   -g                   :  global
+   Option repetition    :  <n/a>
 
