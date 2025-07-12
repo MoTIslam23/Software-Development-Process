@@ -564,7 +564,11 @@ public class MyMainTest {
     @Test
     public void transformtxtTest25() {
         // Frame 25
-        String input = getFileContent(Path.of("content_with_eol.txt"));
+        String input =
+              "Header line" + System.lineSeparator()
+            + System.lineSeparator()
+            + System.lineSeparator()
+            + "Footer line" + System.lineSeparator();
         Path file = createFile(input);
         Main.main(new String[]{ "-s", "0", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
@@ -817,7 +821,10 @@ public class MyMainTest {
     @Test
     public void transformtxtTest42() {
         // Frame 42
-        String input = getFileContent(Path.of("content_with_eol.txt"));
+        String input =
+              "   Leading and trailing   " + System.lineSeparator()
+            + "\tTabbed\t" + System.lineSeparator()
+            + "  Mix of \t spaces and tabs  " + System.lineSeparator();
         Path file = createFile(input);
         Main.main(new String[]{ "-s", "0", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
