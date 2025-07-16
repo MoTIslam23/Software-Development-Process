@@ -497,11 +497,14 @@ public class MyMainTest {
     @Test
     public void transformtxtTest22() {
         // Frame 22
-        String input = getFileContent(Path.of("content_with_eol.txt"));
+        String input = "Alpha" + NL
+                     + ""      + NL
+                     + "Beta"  + NL;
         Path file = createFile(input);
         Main.main(new String[]{ "-t", "0", "-x", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
-        Assertions.assertEquals("", capture.stdout());
+        String expected = NL + NL;
+        Assertions.assertEquals(expected, capture.stdout());
     }
 
     @Test
