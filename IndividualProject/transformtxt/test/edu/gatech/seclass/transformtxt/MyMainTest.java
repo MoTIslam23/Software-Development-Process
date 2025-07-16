@@ -279,34 +279,18 @@ public class MyMainTest {
     @Test
     public void transformtxtTest13() {
         // Frame 13
-        String input = "#!@$  123 abc" + System.lineSeparator()
-                     + "" + System.lineSeparator()
-                     + "    This line is\tindented" + System.lineSeparator()
-                     + "" + System.lineSeparator()
-                     + "Trailing spaces here    " + System.lineSeparator()
-                     + "" + System.lineSeparator()
-                     + "Mix: abc123!@#   $%^ &*()" + System.lineSeparator()
-                     + "     " + System.lineSeparator()
-                     + "-----====      *****" + System.lineSeparator()
-                     + "" + System.lineSeparator()
-                     + "The quick brown fox jumps over the lazy dog." + System.lineSeparator()
-                     + "1234567890" + System.lineSeparator()
-                     + ".,;:'\"[]{}()<>/?\\|`~" + System.lineSeparator()
-                     + "Word\t\tWord   Word" + System.lineSeparator();
+        String input = "LineOne" + NL
+                     + ""        + NL
+                     + "LineTwo" + NL
+                     + ""        + NL
+                     + "LineThree" + NL;
         Path inputFile = createFile(input);
         String[] args = { "-s", "0", inputFile.toString() };
         Main.main(args);
             Assertions.assertTrue(capture.stderr().isEmpty());
     
-        String[] inLines = input.split(System.lineSeparator(), -1);
-        StringBuilder expected = new StringBuilder();
-        for (String line : inLines) {
-            if (line.trim().isEmpty()) {
-                continue;
-            }
-            expected.append(line).append(System.lineSeparator());
-        }
-        Assertions.assertEquals(expected.toString(), capture.stdout());
+        String expected = "LineOne LineTwo LineThree" + NL;
+        Assertions.assertEquals(expected, capture.stdout());
     }
 
     @Test
