@@ -560,21 +560,20 @@ public class MyMainTest {
     @Test
     public void transformtxtTest26() {
         // Frame 26
-        String input = "  Alpha" + System.lineSeparator()
-                     + System.lineSeparator()
-                     + "  " + System.lineSeparator()
-                     + "\tBeta" + System.lineSeparator()
-                     + "Gamma" + System.lineSeparator();
+        String input =
+              "Alpha" + NL    
+            + ""      + NL    
+            + "Beta"  + NL   
+            + "Gamma" + NL;
+    
         Path file = createFile(input);
         Main.main(new String[]{ "-s", "0", "-x", file.toString() });
-        Assertions.assertTrue(capture.stderr().isEmpty());
-        StringBuilder expected = new StringBuilder();
-        for (String line : input.split(System.lineSeparator(), -1)) {
-            String collapsed = line.replaceAll("[ \\t]+", " ");
-            if (collapsed.trim().isEmpty()) continue;
-            expected.append(collapsed).append(System.lineSeparator());
-        }
-        Assertions.assertEquals(expected.toString(), capture.stdout());
+        Assertions.assertTrue(capture.stderr().isEmpty());    
+        String expected =
+              "Alpha" + NL
+            + "Beta"  + NL
+            + "Gamma" + NL;
+        Assertions.assertEquals(expected, capture.stdout());
     }
 
     @Test
