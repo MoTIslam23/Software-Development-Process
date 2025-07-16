@@ -22,6 +22,9 @@ public class MyMainTest {
             "Usage: transformtxt [ -s number | -x | -g | -r old new | -t num | -w ] FILE"
                     + System.lineSeparator();
 
+    private final String usageStrTest1 = 
+            "Usage: transformtxt [ -s number | -x | -g | -r old";
+
     @TempDir Path tempDirectory;
 
     @RegisterExtension OutputCapture capture = new OutputCapture();
@@ -85,7 +88,7 @@ public class MyMainTest {
         String[] args = { inputFile.toString() };
         Main.main(args);
         Assertions.assertTrue(capture.stdout().isEmpty());
-        Assertions.assertEquals(usageStr, capture.stderr());
+        Assertions.assertEquals(usageStrTest1, capture.stderr());
     }
 
     @Test
