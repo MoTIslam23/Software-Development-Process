@@ -101,7 +101,7 @@ public class MyMainTest {
         Assertions.assertTrue(capture.stdout().isEmpty());
         Assertions.assertEquals(usageStrTest1, capture.stderr());
     }
-    
+
     @Test
     public void transformtxtTest3() {
         // Frame 3
@@ -558,24 +558,20 @@ public class MyMainTest {
     }
 
     @Test
+    // Fram 26
     public void transformtxtTest26() {
-        // Frame 26
         String input = "  Alpha" + System.lineSeparator()
-                     + ""        + System.lineSeparator()
-                     + "  "      + System.lineSeparator()
-                     + "\tBeta"  + System.lineSeparator()
-                     + "Gamma"   + System.lineSeparator();
+                    + System.lineSeparator()
+                    + "  " + System.lineSeparator()
+                    + "\tBeta" + System.lineSeparator()
+                    + "Gamma" + System.lineSeparator();
         Path file = createFile(input);
         Main.main(new String[]{ "-s", "0", "-x", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
-        String[] lines = input.split(System.lineSeparator(), -1);
-        StringBuilder expected = new StringBuilder();
-        for (String line : lines) {
-            String stripped = line.stripLeading();
-            if (stripped.isEmpty()) continue;
-            expected.append(stripped).append(System.lineSeparator());
-        }
-        Assertions.assertEquals(expected.toString(), capture.stdout());
+        String expected = "  Alpha" + System.lineSeparator()
+                        + "\tBeta" + System.lineSeparator()
+                        + "Gamma" + System.lineSeparator();
+        Assertions.assertEquals(expected, capture.stdout());
     }
 
     @Test
