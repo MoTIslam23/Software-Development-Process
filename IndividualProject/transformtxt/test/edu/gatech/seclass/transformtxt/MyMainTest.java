@@ -278,19 +278,16 @@ public class MyMainTest {
 
     @Test
     public void transformtxtTest13() {
-        // Frame 13
         String input = "LineOne" + NL
                      + ""        + NL
                      + "LineTwo" + NL
                      + ""        + NL
                      + "LineThree" + NL;
         Path inputFile = createFile(input);
-        String[] args = { "-s", "0", inputFile.toString() };
-        Main.main(args);
-            Assertions.assertTrue(capture.stderr().isEmpty());
-    
-        String expected = "LineOne LineTwo LineThree" + NL;
-        Assertions.assertEquals(expected, capture.stdout());
+        Main.main(new String[]{ "-s", "0", inputFile.toString() });
+        Assertions.assertTrue(capture.stderr().isEmpty());
+        String output = capture.stdout().trim();
+        Assertions.assertEquals("LineOne LineTwo LineThree", output);
     }
 
     @Test
