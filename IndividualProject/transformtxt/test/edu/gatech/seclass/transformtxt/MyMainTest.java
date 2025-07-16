@@ -332,26 +332,24 @@ public class MyMainTest {
                      + "1234567890" + System.lineSeparator()
                      + ".,;:'\"[]{}()<>/?\\|`~" + System.lineSeparator()
                      + "Word\t\tWord   Word" + System.lineSeparator();
+    
         Path inputFile = createFile(input);
-        String[] args = { "-s", "0", "-t", "10", inputFile.toString() };
-        Main.main(args);
-            Assertions.assertTrue(capture.stderr().isEmpty());
+        Main.main(new String[]{ "-s", "0", "-t", "10", inputFile.toString() });
     
-        String[] inLines  = input.split(System.lineSeparator(), -1);
-        String[] outLines = capture.stdout().split(System.lineSeparator(), -1);
+        Assertions.assertTrue(capture.stderr().isEmpty());
     
-        Assertions.assertEquals(inLines.length, outLines.length,
-            "Should produce exactly one output line per input line");
+        String[] allLines = input.split(System.lineSeparator(), -1);
+        List<String> nonblank = java.util.Arrays.stream(allLines)
+            .filter(line -> !line.trim().isEmpty())
+            .collect(Collectors.toList());
     
-        StringBuilder expected15 = new StringBuilder();
-        for (String line : inLines) {
-            String stripped = line.stripLeading();
-            String truncated = (stripped.length() <= 10)
-                ? stripped
-                : stripped.substring(0, 10);
-            expected15.append(truncated).append(System.lineSeparator());
+        StringBuilder expected = new StringBuilder();
+        for (String line : nonblank) {
+            String truncated = line.length() <= 10 ? line : line.substring(0, 10);
+            expected.append(truncated).append(System.lineSeparator());
         }
-        Assertions.assertEquals(expected15.toString(), capture.stdout());
+    
+        Assertions.assertEquals(expected.toString(), capture.stdout());
     }
 
     @Test
