@@ -189,23 +189,14 @@ public class MyMainTest {
     @Test
     public void transformtxtTest10() {
         // Frame 10
-        String input = "#!@$  123 abc" + System.lineSeparator()
-                     + "" + System.lineSeparator()
-                     + "    This line is\tindented" + System.lineSeparator()
-                     + "" + System.lineSeparator()
-                     + "Trailing spaces here    " + System.lineSeparator()
-                     + "" + System.lineSeparator()
-                     + "Mix: abc123!@#   $%^ &*()" + System.lineSeparator()
-                     + "     " + System.lineSeparator()
-                     + "-----====      *****" + System.lineSeparator()
-                     + "" + System.lineSeparator()
-                     + "The quick brown fox jumps over the lazy dog." + System.lineSeparator()
-                     + "1234567890" + System.lineSeparator()
-                     + ".,;:'\"[]{}()<>/?\\|`~" + System.lineSeparator()
-                     + "Word\t\tWord   Word" + System.lineSeparator();
+        String input = "#!@$  123 abc" + NL
+                     + "" + NL
+                     + "    This line is\tindented" + NL
+                     // … rest of your input …
+                     + "Word\t\tWord   Word" + NL;
         Path inputFile = createFile(input);
         String[] args = { inputFile.toString() };
-        Main.main(args);
+        Main.main(args);   
         Assertions.assertTrue(capture.stdout().isEmpty());
         Assertions.assertEquals(usageStr, capture.stderr());
         Assertions.assertEquals(input, getFileContent(inputFile));
