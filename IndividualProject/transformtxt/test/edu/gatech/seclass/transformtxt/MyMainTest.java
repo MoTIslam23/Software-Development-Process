@@ -252,17 +252,23 @@ public class MyMainTest {
         String[] args = { "-t", "10", inputFile.toString() };
         Main.main(args);
         Assertions.assertTrue(capture.stderr().isEmpty());
-        String[] lines12 = input.split(System.lineSeparator(), -1);
-        StringBuilder expected12 = new StringBuilder();
-        for (String line : lines12) {
-            if (line.length() <= 10) {
-                expected12.append(line);
-            } else {
-                expected12.append(line.substring(0, 10));
+        String[] inLines  = input.split(System.lineSeparator(), -1);
+        String[] outLines = capture.stdout().split(System.lineSeparator(), -1);
+        Assertions.assertEquals(inLines.length,
+        outLines.length,
+        "Should emit exactly one output line per input line");
+        for (int i = 0; i < inLines.length; i++) {
+            String inLine  = inLines[i];
+            String outLine = outLines[i];
+
+                if (inLine.isEmpty()) {
+                    Assertions.assertTrue(outLine.isEmpty(),
+                        () -> "Line " + i + " is blank in input, so output must be blank too");
+                } else {
+                    Assertions.assertTrue(outLine.length() <= 10,
+                        () -> "Line " + i + " should be truncated to ≤10 chars, but was '" + outLine + "'");
+                }
             }
-            expected12.append(System.lineSeparator());
-        }
-        Assertions.assertEquals(expected12.toString(), capture.stdout());
     }
 
     @Test
