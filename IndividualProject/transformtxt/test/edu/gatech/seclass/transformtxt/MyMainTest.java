@@ -207,7 +207,7 @@ public class MyMainTest {
         String[] args = { inputFile.toString() };
         Main.main(args);
         Assertions.assertTrue(capture.stdout().isEmpty());
-        Assertions.assertTrue(capture.stderr().isEmpty());
+        Assertions.assertEquals(usageStr, capture.stderr());
         Assertions.assertEquals(input, getFileContent(inputFile));
     }
 
