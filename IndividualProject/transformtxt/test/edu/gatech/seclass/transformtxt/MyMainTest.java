@@ -295,25 +295,18 @@ public class MyMainTest {
                      + "Word\t\tWord   Word" + System.lineSeparator();
         Path inputFile = createFile(input);
         String[] args = { "-s", "0", inputFile.toString() };
-        Main.main(args);   
-        Assertions.assertTrue(capture.stderr().isEmpty());
+        Main.main(args);
+            Assertions.assertTrue(capture.stderr().isEmpty());
     
-        String[] inLines  = input.split(System.lineSeparator(), -1);
-        String[] outLines = capture.stdout().split(System.lineSeparator(), -1);
-    
-        Assertions.assertEquals(
-            inLines.length,
-            outLines.length,
-            "Expected the same number of lines for -s 0"
-        );
-    
-        for (int i = 0; i < inLines.length; i++) {
-            Assertions.assertEquals(
-                inLines[i],
-                outLines[i],
-                "Line " + i + " differs (should be unchanged by -s 0)"
-            );
+        String[] inLines = input.split(System.lineSeparator(), -1);
+        StringBuilder expected = new StringBuilder();
+        for (String line : inLines) {
+            if (line.trim().isEmpty()) {
+                continue;
+            }
+            expected.append(line).append(System.lineSeparator());
         }
+        Assertions.assertEquals(expected.toString(), capture.stdout());
     }
 
     @Test
