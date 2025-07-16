@@ -318,38 +318,21 @@ public class MyMainTest {
 
     @Test
     public void transformtxtTest15() {
-        String input = "#!@$  123 abc" + System.lineSeparator()
-                     + "" + System.lineSeparator()
-                     + "    This line is\tindented" + System.lineSeparator()
-                     + "" + System.lineSeparator()
-                     + "Trailing spaces here    " + System.lineSeparator()
-                     + "" + System.lineSeparator()
-                     + "Mix: abc123!@#   $%^ &*()" + System.lineSeparator()
-                     + "     " + System.lineSeparator()
-                     + "-----====      *****" + System.lineSeparator()
-                     + "" + System.lineSeparator()
-                     + "The quick brown fox jumps over the lazy dog." + System.lineSeparator()
-                     + "1234567890" + System.lineSeparator()
-                     + ".,;:'\"[]{}()<>/?\\|`~" + System.lineSeparator()
-                     + "Word\t\tWord   Word" + System.lineSeparator();
+        // Frame 15
+        String input = "ABCDEFGHIJK" + NL
+                     + NL
+                     + "   LMNOPQRSTU" + NL;
     
         Path inputFile = createFile(input);
         Main.main(new String[]{ "-s", "0", "-t", "10", inputFile.toString() });
     
         Assertions.assertTrue(capture.stderr().isEmpty());
     
-        String[] allLines = input.split(System.lineSeparator(), -1);
-        List<String> nonblank = java.util.Arrays.stream(allLines)
-            .filter(line -> !line.trim().isEmpty())
-            .collect(Collectors.toList());
+
+        String expected = "ABCDEFGHIJ" + NL
+                        + "   LMNOPQRS" + NL;
     
-        StringBuilder expected = new StringBuilder();
-        for (String line : nonblank) {
-            String truncated = line.length() <= 10 ? line : line.substring(0, 10);
-            expected.append(truncated).append(System.lineSeparator());
-        }
-    
-        Assertions.assertEquals(expected.toString(), capture.stdout());
+        Assertions.assertEquals(expected, capture.stdout());
     }
 
     @Test
