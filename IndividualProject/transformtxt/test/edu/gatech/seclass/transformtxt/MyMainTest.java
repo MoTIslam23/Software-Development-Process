@@ -223,7 +223,7 @@ public class MyMainTest {
         String[] args = { "-t", "0", inputFile.toString() };
         Main.main(args);
         Assertions.assertTrue(capture.stderr().isEmpty());
-        String[] lines11 = input.split(System.lineSeparator(), -1);
+        String[] lines11 = input.split(System.lineSeparator());
         StringBuilder expected11 = new StringBuilder();
         for (String ignored : lines11) {
             expected11.append(System.lineSeparator());
