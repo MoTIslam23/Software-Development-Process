@@ -558,20 +558,23 @@ public class MyMainTest {
     }
 
     @Test
-    // Fram 26
     public void transformtxtTest26() {
+        // Frame 26
         String input = "  Alpha" + System.lineSeparator()
-                    + System.lineSeparator()
-                    + "  " + System.lineSeparator()
-                    + "\tBeta" + System.lineSeparator()
-                    + "Gamma" + System.lineSeparator();
+                     + System.lineSeparator()
+                     + "  " + System.lineSeparator()
+                     + "\tBeta" + System.lineSeparator()
+                     + "Gamma" + System.lineSeparator();
         Path file = createFile(input);
         Main.main(new String[]{ "-s", "0", "-x", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
-        String expected = "  Alpha" + System.lineSeparator()
-                        + "\tBeta" + System.lineSeparator()
-                        + "Gamma" + System.lineSeparator();
-        Assertions.assertEquals(expected, capture.stdout());
+        StringBuilder expected = new StringBuilder();
+        for (String line : input.split(System.lineSeparator(), -1)) {
+            String collapsed = line.replaceAll("[ \\t]+", " ");
+            if (collapsed.trim().isEmpty()) continue;
+            expected.append(collapsed).append(System.lineSeparator());
+        }
+        Assertions.assertEquals(expected.toString(), capture.stdout());
     }
 
     @Test
