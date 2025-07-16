@@ -485,7 +485,8 @@ public class MyMainTest {
         Path file = createFile(input);
         Main.main(new String[]{ "-t", "0", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
-        String[] lines = input.split(System.lineSeparator(), -1);
+    
+        String[] lines = input.split(System.lineSeparator());
         StringBuilder expected = new StringBuilder();
         for (int i = 0; i < lines.length; i++) {
             expected.append(System.lineSeparator());
