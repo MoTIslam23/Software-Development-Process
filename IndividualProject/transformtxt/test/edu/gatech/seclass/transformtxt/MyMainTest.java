@@ -22,8 +22,9 @@ public class MyMainTest {
             "Usage: transformtxt [ -s number | -x | -g | -r old new | -t num | -w ] FILE"
                     + System.lineSeparator();
 
-    private final String usageStrTest1 = 
-            "Usage: transformtxt [ -s number | -x | -g | -r old";
+    private final String usageStrTest1 =
+        "Usage: transformtxt [ -s number | -x | -g | -r old new | -t num | -w spacing ] FILE"
+                     + System.lineSeparator();
 
     @TempDir Path tempDirectory;
 
