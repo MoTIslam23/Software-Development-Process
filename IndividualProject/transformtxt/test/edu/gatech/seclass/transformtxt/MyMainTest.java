@@ -94,13 +94,12 @@ public class MyMainTest {
 
     @Test
     public void transformtxtTest2() {
-        // Frame 2
         String input = "jK3!@#QwErTyUiOp12[];'/.,<>?zXcVbNm,./;'[]-=+_*&^%$#@!~`EmMix1234567890RandomCharsNoNewlineJustHereAndContinuingUntilItLooksQuiteLong";
         Path inputFile = createFile(input);
         String[] args = { inputFile.toString() };
         Main.main(args);
         Assertions.assertTrue(capture.stdout().isEmpty());
-        Assertions.assertEquals(usageStr, capture.stderr());
+        Assertions.assertEquals(usageStrTest1, capture.stderr());
     }
 
     @Test
