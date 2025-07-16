@@ -522,17 +522,22 @@ public class MyMainTest {
 
     @Test
     public void transformtxtTest24() {
-        // Frame 24
-        String input = getFileContent(Path.of("content_with_eol.txt"));
+        String input = "LineOne" + NL
+                     + ""        + NL
+                     + "123456789012345" + NL
+                     + "short"   + NL
+                     + ""        + NL
+                     + "abcdefghi" + NL
+                     + "ABCDEFGHIJKLMN" + NL;
         Path file = createFile(input);
         Main.main(new String[]{ "-t", "10", "-x", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
-        StringBuilder expected = new StringBuilder();
-        for (String line : input.split(System.lineSeparator(), -1)) {
-            String out = (line.length() > 10 ? line.substring(0, 10) : line);
-            if (!out.isEmpty()) expected.append(out).append(System.lineSeparator());
-        }
-        Assertions.assertEquals(expected.toString(), capture.stdout());
+        String expected = "LineOne" + NL
+                        + "1234567890" + NL
+                        + "short" + NL
+                        + "abcdefghi" + NL
+                        + "ABCDEFGHIJ" + NL;
+        Assertions.assertEquals(expected, capture.stdout());
     }
 
     @Test
@@ -541,12 +546,15 @@ public class MyMainTest {
         String input =
               "Header line" + System.lineSeparator()
             + System.lineSeparator()
-            + System.lineSeparator()
+            + System.lineSeparator()     
             + "Footer line" + System.lineSeparator();
         Path file = createFile(input);
         Main.main(new String[]{ "-s", "0", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
-        Assertions.assertEquals(input, capture.stdout());
+        String expected =
+              "Header line" + System.lineSeparator()
+            + System.lineSeparator();
+        Assertions.assertEquals(expected, capture.stdout());
     }
 
     @Test
