@@ -479,7 +479,9 @@ public class MyMainTest {
     @Test
     public void transformtxtTest21() {
         // Frame 21
-        String input = getFileContent(Path.of("content_with_eol.txt"));
+        String input = "Alpha"   + System.lineSeparator()
+                     + "Beta"    + System.lineSeparator()
+                     + "Gamma"   + System.lineSeparator();
         Path file = createFile(input);
         Main.main(new String[]{ "-t", "0", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
