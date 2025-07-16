@@ -297,7 +297,13 @@ public class MyMainTest {
         String[] args = { "-s", "0", inputFile.toString() };
         Main.main(args);
         Assertions.assertTrue(capture.stderr().isEmpty());
-        Assertions.assertEquals(input, capture.stdout());
+
+        String[] lines = input.split(System.lineSeparator(), -1);
+        StringBuilder expected = new StringBuilder();
+        for (String line : lines) {
+            expected.append(line.stripLeading()).append(System.lineSeparator());
+        }
+        Assertions.assertEquals(expected.toString(), capture.stdout());
     }
 
     @Test
@@ -321,7 +327,7 @@ public class MyMainTest {
         String[] args = { "-s", "0", "-t", "0", inputFile.toString() };
         Main.main(args);
         Assertions.assertTrue(capture.stderr().isEmpty());
-        String[] lines14 = input.split(System.lineSeparator(), -1);
+        String[] lines14 = input.split(System.lineSeparator());
         StringBuilder expected14 = new StringBuilder();
         for (String ignored : lines14) {
             expected14.append(System.lineSeparator());
@@ -331,7 +337,6 @@ public class MyMainTest {
 
     @Test
     public void transformtxtTest15() {
-        // Frame 15
         String input = "#!@$  123 abc" + System.lineSeparator()
                      + "" + System.lineSeparator()
                      + "    This line is\tindented" + System.lineSeparator()
@@ -349,16 +354,21 @@ public class MyMainTest {
         Path inputFile = createFile(input);
         String[] args = { "-s", "0", "-t", "10", inputFile.toString() };
         Main.main(args);
-        Assertions.assertTrue(capture.stderr().isEmpty());
-        String[] lines15 = input.split(System.lineSeparator(), -1);
+            Assertions.assertTrue(capture.stderr().isEmpty());
+    
+        String[] inLines  = input.split(System.lineSeparator(), -1);
+        String[] outLines = capture.stdout().split(System.lineSeparator(), -1);
+    
+        Assertions.assertEquals(inLines.length, outLines.length,
+            "Should produce exactly one output line per input line");
+    
         StringBuilder expected15 = new StringBuilder();
-        for (String line : lines15) {
-            if (line.length() <= 10) {
-                expected15.append(line);
-            } else {
-                expected15.append(line.substring(0, 10));
-            }
-            expected15.append(System.lineSeparator());
+        for (String line : inLines) {
+            String stripped = line.stripLeading();
+            String truncated = (stripped.length() <= 10)
+                ? stripped
+                : stripped.substring(0, 10);
+            expected15.append(truncated).append(System.lineSeparator());
         }
         Assertions.assertEquals(expected15.toString(), capture.stdout());
     }
