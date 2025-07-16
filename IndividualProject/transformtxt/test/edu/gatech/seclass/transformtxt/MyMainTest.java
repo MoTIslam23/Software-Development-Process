@@ -248,27 +248,32 @@ public class MyMainTest {
                      + "1234567890" + System.lineSeparator()
                      + ".,;:'\"[]{}()<>/?\\|`~" + System.lineSeparator()
                      + "Word\t\tWord   Word" + System.lineSeparator();
+    
         Path inputFile = createFile(input);
         String[] args = { "-t", "10", inputFile.toString() };
         Main.main(args);
+    
         Assertions.assertTrue(capture.stderr().isEmpty());
+    
         String[] inLines  = input.split(System.lineSeparator(), -1);
         String[] outLines = capture.stdout().split(System.lineSeparator(), -1);
-        Assertions.assertEquals(inLines.length,
-        outLines.length,
-        "Should emit exactly one output line per input line");
+    
+        Assertions.assertEquals(
+            inLines.length,
+            outLines.length,
+            "Should produce one output line per input line"
+        );
+    
         for (int i = 0; i < inLines.length; i++) {
-            String inLine  = inLines[i];
-            String outLine = outLines[i];
-
-                if (inLine.isEmpty()) {
-                    Assertions.assertTrue(outLine.isEmpty(),
-                        () -> "Line " + i + " is blank in input, so output must be blank too");
-                } else {
-                    Assertions.assertTrue(outLine.length() <= 10,
-                        () -> "Line " + i + " should be truncated to ≤10 chars, but was '" + outLine + "'");
-                }
-            }
+            String expected = inLines[i].length() <= 10
+                ? inLines[i]
+                : inLines[i].substring(0, 10);
+            Assertions.assertEquals(
+                expected,
+                outLines[i],
+                "Line " + i + " should be '" + expected + "' but was '" + outLines[i] + "'"
+            );
+        }
     }
 
     @Test
