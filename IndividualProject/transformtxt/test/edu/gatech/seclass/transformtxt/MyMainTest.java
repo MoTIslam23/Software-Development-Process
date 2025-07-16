@@ -510,17 +510,14 @@ public class MyMainTest {
     @Test
     public void transformtxtTest23() {
         // Frame 23
-        String input = getFileContent(Path.of("content_with_eol.txt"));
+        String input = "ABCDEFGHIJK" + System.lineSeparator()
+                     + "123456789012345" + System.lineSeparator();
         Path file = createFile(input);
         Main.main(new String[]{ "-t", "10", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
-        StringBuilder expected = new StringBuilder();
-        for (String line : input.split(System.lineSeparator(), -1)) {
-            if (line.length() > 10) expected.append(line, 0, 10);
-            else expected.append(line);
-            expected.append(System.lineSeparator());
-        }
-        Assertions.assertEquals(expected.toString(), capture.stdout());
+        String expected = "ABCDEFGHIJ" + System.lineSeparator()
+                        + "1234567890" + System.lineSeparator();
+        Assertions.assertEquals(expected, capture.stdout());
     }
 
     @Test
