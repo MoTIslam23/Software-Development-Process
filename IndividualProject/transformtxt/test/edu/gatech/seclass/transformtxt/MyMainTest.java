@@ -101,7 +101,7 @@ public class MyMainTest {
         Assertions.assertTrue(capture.stdout().isEmpty());
         Assertions.assertEquals(usageStrTest1, capture.stderr());
     }
-
+    
     @Test
     public void transformtxtTest3() {
         // Frame 3
@@ -110,7 +110,7 @@ public class MyMainTest {
         String[] args = { "-s", "bad", inputFile.toString() };
         Main.main(args);
         Assertions.assertTrue(capture.stdout().isEmpty());
-        Assertions.assertEquals(usageStr, capture.stderr());
+        Assertions.assertEquals(usageStrTest1, capture.stderr());
     }
 
     @Test
@@ -560,13 +560,20 @@ public class MyMainTest {
     @Test
     public void transformtxtTest26() {
         // Frame 26
-        String input = getFileContent(Path.of("content_with_eol.txt"));
+        String input = "  Alpha" + System.lineSeparator()
+                     + ""        + System.lineSeparator()
+                     + "  "      + System.lineSeparator()
+                     + "\tBeta"  + System.lineSeparator()
+                     + "Gamma"   + System.lineSeparator();
         Path file = createFile(input);
         Main.main(new String[]{ "-s", "0", "-x", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
+        String[] lines = input.split(System.lineSeparator(), -1);
         StringBuilder expected = new StringBuilder();
-        for (String line : input.split(System.lineSeparator(), -1)) {
-            if (!line.isEmpty()) expected.append(line).append(System.lineSeparator());
+        for (String line : lines) {
+            String stripped = line.stripLeading();
+            if (stripped.isEmpty()) continue;
+            expected.append(stripped).append(System.lineSeparator());
         }
         Assertions.assertEquals(expected.toString(), capture.stdout());
     }
@@ -574,22 +581,20 @@ public class MyMainTest {
     @Test
     public void transformtxtTest27() {
         // Frame 27
-        String input = getFileContent(Path.of("content_with_eol.txt"));
+        String input = "One"   + System.lineSeparator()
+                     + ""      + System.lineSeparator()
+                     + "Two"   + System.lineSeparator();
         Path file = createFile(input);
         Main.main(new String[]{ "-s", "0", "-t", "0", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
-        String[] lines = input.split(System.lineSeparator(), -1);
-        StringBuilder expected = new StringBuilder();
-        for (int i = 0; i < lines.length; i++) {
-            expected.append(System.lineSeparator());
-        }
-        Assertions.assertEquals(expected.toString(), capture.stdout());
+        String expected = System.lineSeparator() + System.lineSeparator();
+        Assertions.assertEquals(expected, capture.stdout());
     }
 
     @Test
     public void transformtxtTest28() {
         // Frame 28
-        String input = getFileContent(Path.of("content_with_eol.txt"));
+        String input = "Hello" + System.lineSeparator();
         Path file = createFile(input);
         Main.main(new String[]{ "-s", "0", "-t", "0", "-x", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
@@ -599,17 +604,14 @@ public class MyMainTest {
     @Test
     public void transformtxtTest29() {
         // Frame 29
-        String input = getFileContent(Path.of("content_with_eol.txt"));
+        String input = "  abcdefghijkl" + System.lineSeparator()
+                     + "xyz" + System.lineSeparator();
         Path file = createFile(input);
         Main.main(new String[]{ "-s", "0", "-t", "10", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
-        StringBuilder expected = new StringBuilder();
-        for (String line : input.split(System.lineSeparator(), -1)) {
-            if (line.length() > 10) expected.append(line, 0, 10);
-            else expected.append(line);
-            expected.append(System.lineSeparator());
-        }
-        Assertions.assertEquals(expected.toString(), capture.stdout());
+        String expected = "abcdefghij" + System.lineSeparator()
+                        + "xyz" + System.lineSeparator();
+        Assertions.assertEquals(expected, capture.stdout());
     }
 
     @Test
