@@ -197,8 +197,8 @@ public class MyMainTest {
         Path inputFile = createFile(input);
         String[] args = { inputFile.toString() };
         Main.main(args);   
-        Assertions.assertTrue(capture.stdout().isEmpty());
-        Assertions.assertEquals(usageStr, capture.stderr());
+        Assertions.assertEquals(input, capture.stdout());
+        Assertions.assertTrue(capture.stderr().isEmpty());
         Assertions.assertEquals(input, getFileContent(inputFile));
     }
 
