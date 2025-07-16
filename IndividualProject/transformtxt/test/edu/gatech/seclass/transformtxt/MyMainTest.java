@@ -318,20 +318,14 @@ public class MyMainTest {
 
     @Test
     public void transformtxtTest15() {
-        // Frame 15
-        String input = "ABCDEFGHIJK" + NL
-                     + NL
-                     + "   LMNOPQRSTU" + NL;
-    
+        String input = "ABCDEFGHIJK" + System.lineSeparator()
+                     + System.lineSeparator()
+                     + "   LMNOPQRSTU" + System.lineSeparator();
         Path inputFile = createFile(input);
         Main.main(new String[]{ "-s", "0", "-t", "10", inputFile.toString() });
-    
         Assertions.assertTrue(capture.stderr().isEmpty());
-    
-
-        String expected = "ABCDEFGHIJ" + NL
-                        + "   LMNOPQRS" + NL;
-    
+        String expected = "ABCDEFGHIJ" + System.lineSeparator()
+                        + "   LMNOPQR" + System.lineSeparator();
         Assertions.assertEquals(expected, capture.stdout());
     }
 
