@@ -561,18 +561,18 @@ public class MyMainTest {
     public void transformtxtTest26() {
         // Frame 26
         String input =
-              "Alpha" + NL    
-            + ""      + NL    
-            + "Beta"  + NL   
-            + "Gamma" + NL;
-    
+              "Alpha" + System.lineSeparator()
+            + ""      + System.lineSeparator()
+            + "Beta"  + System.lineSeparator()
+            + ""      + System.lineSeparator()
+            + "Gamma" + System.lineSeparator();
         Path file = createFile(input);
         Main.main(new String[]{ "-s", "0", "-x", file.toString() });
-        Assertions.assertTrue(capture.stderr().isEmpty());    
+        Assertions.assertTrue(capture.stderr().isEmpty());
         String expected =
-              "Alpha" + NL
-            + "Beta"  + NL
-            + "Gamma" + NL;
+              "Alpha" + System.lineSeparator()
+            + "Beta"  + System.lineSeparator()
+            + "Gamma" + System.lineSeparator();
         Assertions.assertEquals(expected, capture.stdout());
     }
 
