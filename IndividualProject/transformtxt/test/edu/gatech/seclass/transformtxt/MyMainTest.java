@@ -1407,11 +1407,12 @@ public class MyMainTest {
     @Test
     public void transformtxtTest81() {
         // Frame 81
-        String input = "a   b    c" + NL;
+        String input = "a \t  b\t\t c" + NL;
         Path file = createFile(input);
         Main.main(new String[]{ "-w", "spacing", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
-        Assertions.assertEquals("a b c" + NL, capture.stdout());
+        String expected = input.replaceAll("[ \\t]+", " ");
+        Assertions.assertEquals(expected, capture.stdout());
     }
 
 }
