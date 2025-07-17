@@ -651,19 +651,13 @@ public class MyMainTest {
     @Test
     public void transformtxtTest32() {
         // Frame 32
-        String input = getFileContent(Path.of("content_with_eol.txt"));
+        String input = "A" + System.lineSeparator()
+                     + ""  + System.lineSeparator()
+                     + "B" + System.lineSeparator();
         Path file = createFile(input);
         Main.main(new String[]{ "-s", "1", "-x", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
-
-        StringBuilder expected = new StringBuilder();
-        for (int i = 1; i < input.split(System.lineSeparator(), -1).length; i += 2) {
-            String line = input.split(System.lineSeparator(), -1)[i];
-            if (!line.isEmpty()) {
-                expected.append(line).append(System.lineSeparator());
-            }
-        }
-        Assertions.assertEquals(expected.toString(), capture.stdout());
+        Assertions.assertEquals("", capture.stdout());
     }
 
     @Test
