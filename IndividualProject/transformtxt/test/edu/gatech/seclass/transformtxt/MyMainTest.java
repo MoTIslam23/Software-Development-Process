@@ -1427,11 +1427,11 @@ public class MyMainTest {
     @Test
     public void transformtxtTest83() {
         // Frame 83
-        String input = "hello world" + NL;
+        String input = "spam spam bacon" + NL;
         Path file = createFile(input);
-        Main.main(new String[]{ "-r", "foo", "bar", file.toString() });
+        Main.main(new String[]{ "-r", "spam", "", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
-        Assertions.assertEquals(input, capture.stdout());
+        Assertions.assertEquals("  bacon" + NL, capture.stdout());
     }
 
 }
