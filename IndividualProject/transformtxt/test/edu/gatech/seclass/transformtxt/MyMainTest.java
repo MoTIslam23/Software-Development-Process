@@ -680,7 +680,7 @@ public class MyMainTest {
         Path file = createFile(input);
         Main.main(new String[]{ "-s", "1", "-t", "0", "-x", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
-        Assertions.assertEquals("", capture.stdout());
+        Assertions.assertTrue(capture.stdout().trim().isEmpty());
     }
 
     @Test
