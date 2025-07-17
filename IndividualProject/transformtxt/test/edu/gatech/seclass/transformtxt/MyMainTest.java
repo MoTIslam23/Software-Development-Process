@@ -1397,11 +1397,13 @@ public class MyMainTest {
     @Test
     public void transformtxtTest80() {
         // Frame 80
-        String input = "short" + System.lineSeparator() + NL;
+        String input = "A" + NL
+        + "B" + NL
+        + "C" + NL;
         Path file = createFile(input);
-        Main.main(new String[]{ "-t", "10", file.toString() });
+        Main.main(new String[]{ "-s", "5", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
-        Assertions.assertEquals(input, capture.stdout());
+        Assertions.assertEquals("", capture.stdout());
     }
 
 }
