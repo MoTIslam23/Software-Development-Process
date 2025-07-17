@@ -1417,11 +1417,12 @@ public class MyMainTest {
     @Test
     public void transformtxtTest82() {
         // Frame 82
-        String input = "Word word WORD" + NL;
+        String input = "alpha" + NL;
         Path file = createFile(input);
-        Main.main(new String[]{ "-r", "Word", "Test", file.toString() });
-        Assertions.assertTrue(capture.stderr().isEmpty());
-        Assertions.assertEquals("Test word WORD" + NL, capture.stdout());
+        Main.main(new String[]{ "-s", "-1", file.toString() });
+        Assertions.assertTrue(capture.stdout().isEmpty());
+        Assertions.assertEquals(usageStrTest1, capture.stderr());
+
     }
 
 }
