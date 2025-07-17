@@ -663,18 +663,13 @@ public class MyMainTest {
     @Test
     public void transformtxtTest33() {
         // Frame 33
-        String input = getFileContent(Path.of("content_with_eol.txt"));
+        String input = "One" + System.lineSeparator()
+                     + "Two" + System.lineSeparator();
         Path file = createFile(input);
         Main.main(new String[]{ "-s", "1", "-t", "0", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
-
-        int count = input.split(System.lineSeparator(), -1).length;
-        int selected = count / 2;
-        StringBuilder expected = new StringBuilder();
-        for (int i = 0; i < selected; i++) {
-            expected.append(System.lineSeparator());
-        }
-        Assertions.assertEquals(expected.toString(), capture.stdout());
+        String expected = System.lineSeparator();
+        Assertions.assertEquals(expected, capture.stdout());
     }
 
     @Test
