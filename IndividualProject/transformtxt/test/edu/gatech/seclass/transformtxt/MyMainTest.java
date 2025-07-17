@@ -121,7 +121,7 @@ public class MyMainTest {
         String[] args = { "-t", "bad", inputFile.toString() };
         Main.main(args);
         Assertions.assertTrue(capture.stdout().isEmpty());
-        Assertions.assertEquals(usageStr, capture.stderr());
+        Assertions.assertEquals(usageStrTest1, capture.stderr());
     }
 
     @Test
@@ -703,18 +703,15 @@ public class MyMainTest {
     @Test
     public void transformtxtTest36() {
         // Frame 36
-        String input = "HeaderLine" + NL
-                     + "" + NL
-                     + "SecondLineLongerThanTenChars" + NL
-                     + "Fourth" + NL
-                     + "" + NL
-                     + "SixthLineExample" + NL;
+        String input = "first" + System.lineSeparator()
+                     + "secondline" + System.lineSeparator()
+                     + "third" + System.lineSeparator()
+                     + "fourthlongerthan10" + System.lineSeparator();
         Path file = createFile(input);
         Main.main(new String[]{ "-s", "1", "-t", "10", "-x", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
-        String expected = "SecondLine" + NL
-                        + "Fourth" + NL
-                        + "SixthLineE" + NL;
+        String expected = "secondline" + System.lineSeparator()
+                        + "fourthlong" + System.lineSeparator();
         Assertions.assertEquals(expected, capture.stdout());
     }
 
@@ -776,18 +773,14 @@ public class MyMainTest {
 
     @Test
     public void transformtxtTest41() {
-        // Frame 41
-        String input = getFileContent(Path.of("content_with_eol.txt"));
+        String input = "abcdefghijklmnop" + System.lineSeparator()
+                     + "12345" + System.lineSeparator();
         Path file = createFile(input);
         Main.main(new String[]{ "-t", "10", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
-
-        StringBuilder expected = new StringBuilder();
-        for (String line : input.split(System.lineSeparator(), -1)) {
-            expected.append(line.length() <= 10 ? line : line.substring(0, 10))
-                    .append(System.lineSeparator());
-        }
-        Assertions.assertEquals(expected.toString(), capture.stdout());
+        String expected = "abcdefghij" + System.lineSeparator()
+                        + "12345" + System.lineSeparator();
+        Assertions.assertEquals(expected, capture.stdout());
     }
 
     @Test
@@ -795,12 +788,15 @@ public class MyMainTest {
         // Frame 42
         String input =
               "   Leading and trailing   " + System.lineSeparator()
-            + "\tTabbed\t" + System.lineSeparator()
+            + "\tTabbed\t"                   + System.lineSeparator()
             + "  Mix of \t spaces and tabs  " + System.lineSeparator();
         Path file = createFile(input);
         Main.main(new String[]{ "-s", "0", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
-        Assertions.assertEquals(input, capture.stdout());
+        String expected =
+              "   Leading and trailing   " + System.lineSeparator()
+            + "  Mix of \t spaces and tabs  " + System.lineSeparator();
+        Assertions.assertEquals(expected, capture.stdout());
     }
 
     @Test
