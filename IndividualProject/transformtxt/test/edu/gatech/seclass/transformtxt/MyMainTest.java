@@ -1415,12 +1415,13 @@ public class MyMainTest {
     }
 
 
+
     @Test
     public void transformtxtTest82() {
         // Frame 82
-        String input = "some text" + NL;
+        String input = "   abc" + NL;
         Path file = createFile(input);
-        Main.main(new String[]{ "-r", "old", file.toString() });
+        Main.main(new String[]{ "-w", "invalid", file.toString() });
         Assertions.assertTrue(capture.stdout().isEmpty());
         Assertions.assertEquals(usageStrTest1, capture.stderr());
     }
