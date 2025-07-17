@@ -637,11 +637,11 @@ public class MyMainTest {
             + System.lineSeparator()
             + "Line5" + System.lineSeparator();
         Path file = createFile(input);
-        Main.main(new String[]{ "-s","1", file.toString() });
+        Main.main(new String[]{ "-s", "1", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
     
+        String[] lines = input.split(System.lineSeparator());
         StringBuilder expected = new StringBuilder();
-        String[] lines = input.split(System.lineSeparator(), -1);
         for (int i = 1; i < lines.length; i += 2) {
             expected.append(lines[i]).append(System.lineSeparator());
         }
