@@ -1407,12 +1407,13 @@ public class MyMainTest {
     @Test
     public void transformtxtTest81() {
         // Frame 81
-        String input = "a \t  b\t\t c" + NL;
+        String input = "start   spam   end" + NL;
         Path file = createFile(input);
-        Main.main(new String[]{ "-w", "spacing", file.toString() });
+        Main.main(new String[]{ "-w", "spacing", "-r", "spam", "eggs", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
-        String expected = input.replaceAll("[ \\t]+", " ");
-        Assertions.assertEquals(expected, capture.stdout());
+        String collapsed = input.replaceAll("[ \\t]+", " ");
+        String replaced = collapsed.replaceFirst("spam", "eggs");
+        Assertions.assertEquals(replaced, capture.stdout());
     }
 
 }
