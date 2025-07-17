@@ -132,7 +132,7 @@ public class MyMainTest {
         String[] args = { "-w", "bad", inputFile.toString() };
         Main.main(args);
         Assertions.assertTrue(capture.stdout().isEmpty());
-        Assertions.assertEquals(usageStr, capture.stderr());
+        Assertions.assertEquals(usageStrTest1, capture.stderr());
     }
 
     @Test
@@ -143,7 +143,7 @@ public class MyMainTest {
         String[] args = { "-r", "", "new", inputFile.toString() };
         Main.main(args);
         Assertions.assertTrue(capture.stdout().isEmpty());
-        Assertions.assertEquals(usageStr, capture.stderr());
+        Assertions.assertEquals(usageStrTest1, capture.stderr());
     }
 
     @Test
@@ -802,31 +802,35 @@ public class MyMainTest {
     @Test
     public void transformtxtTest43() {
         // Frame 43
-        String input = getFileContent(Path.of("content_with_eol.txt"));
+        String input =
+              "  one"    + System.lineSeparator()  
+            + "  two"    + System.lineSeparator()  
+            + "\tthree"  + System.lineSeparator()  
+            + "\tfour"   + System.lineSeparator(); 
         Path file = createFile(input);
         Main.main(new String[]{ "-s", "0", "-w", "leading", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
-
-        StringBuilder expected = new StringBuilder();
-        for (String line : input.split(System.lineSeparator(), -1)) {
-            expected.append(line.trim()).append(System.lineSeparator());
-        }
-        Assertions.assertEquals(expected.toString(), capture.stdout());
+        String expected =
+              "one"   + System.lineSeparator()
+            + "three" + System.lineSeparator();
+        Assertions.assertEquals(expected, capture.stdout());
     }
 
     @Test
     public void transformtxtTest44() {
         // Frame 44
-        String input = getFileContent(Path.of("content_with_eol.txt"));
+        String input =
+              " W H I "  + System.lineSeparator()  
+            + "skipme"   + System.lineSeparator() 
+            + " C A T "  + System.lineSeparator(); 
+    
         Path file = createFile(input);
         Main.main(new String[]{ "-s", "0", "-w", "all", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
-
-        StringBuilder expected = new StringBuilder();
-        for (String line : input.split(System.lineSeparator(), -1)) {
-            expected.append(line.replaceAll("\\s+", "")).append(System.lineSeparator());
-        }
-        Assertions.assertEquals(expected.toString(), capture.stdout());
+        String expected =
+              "WHI" + System.lineSeparator()
+            + "CAT" + System.lineSeparator();
+        Assertions.assertEquals(expected, capture.stdout());
     }
 
     @Test
@@ -839,74 +843,78 @@ public class MyMainTest {
         Path file = createFile(input);
         Main.main(new String[]{ "-s", "0", "-t", "0", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
-        String expected = System.lineSeparator()
-                        + System.lineSeparator()
-                        + System.lineSeparator();
+        String expected = 
+              System.lineSeparator()
+            + System.lineSeparator();
         Assertions.assertEquals(expected, capture.stdout());
     }
 
     @Test
     public void transformtxtTest46() {
         // Frame 46
-        String input = getFileContent(Path.of("content_with_eol.txt"));
+        String input = "abcdefghijklmnop" + System.lineSeparator()
+                     + "" + System.lineSeparator()
+                     + "xyz" + System.lineSeparator();
         Path file = createFile(input);
         Main.main(new String[]{ "-s", "0", "-t", "10", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
-
-        StringBuilder expected = new StringBuilder();
-        for (String line : input.split(System.lineSeparator(), -1)) {
-            expected.append(line.length() <= 10 ? line : line.substring(0, 10))
-                    .append(System.lineSeparator());
-        }
-        Assertions.assertEquals(expected.toString(), capture.stdout());
+        String expected = "abcdefghij" + System.lineSeparator()
+                        + "xyz" + System.lineSeparator();
+        Assertions.assertEquals(expected, capture.stdout());
     }
 
     @Test
     public void transformtxtTest47() {
         // Frame 47
-        String input = getFileContent(Path.of("content_with_eol.txt"));
+        String input =
+              "LineA" + System.lineSeparator()
+            + "LineB" + System.lineSeparator()
+            + "LineC" + System.lineSeparator()
+            + "LineD" + System.lineSeparator()
+            + "LineE" + System.lineSeparator();
         Path file = createFile(input);
         Main.main(new String[]{ "-s", "1", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
-
-        StringBuilder expected = new StringBuilder();
-        String[] lines = input.split(System.lineSeparator(), -1);
-        for (int i = 1; i < lines.length; i += 2) {
-            expected.append(lines[i]).append(System.lineSeparator());
-        }
-        Assertions.assertEquals(expected.toString(), capture.stdout());
+        String expected =
+              "LineB" + System.lineSeparator()
+            + "LineD" + System.lineSeparator();
+        Assertions.assertEquals(expected, capture.stdout());
     }
 
     @Test
     public void transformtxtTest48() {
         // Frame 48
-        String input = getFileContent(Path.of("content_with_eol.txt"));
+        String input =
+              "KeepThisLine0" + System.lineSeparator()
+            + "    TrimMeLine1" + System.lineSeparator()
+            + "KeepLine2" + System.lineSeparator()
+            + "\t   TrimLine3" + System.lineSeparator();
         Path file = createFile(input);
         Main.main(new String[]{ "-s", "1", "-w", "leading", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
-
-        StringBuilder expected = new StringBuilder();
-        String[] lines = input.split(System.lineSeparator(), -1);
-        for (int i = 1; i < lines.length; i += 2) {
-            expected.append(lines[i].trim()).append(System.lineSeparator());
-        }
-        Assertions.assertEquals(expected.toString(), capture.stdout());
+    
+        String expected =
+              "TrimMeLine1" + System.lineSeparator()
+            + "TrimLine3"   + System.lineSeparator();
+        Assertions.assertEquals(expected, capture.stdout());
     }
 
     @Test
     public void transformtxtTest49() {
         // Frame 49
-        String input = getFileContent(Path.of("content_with_eol.txt"));
+        String input =
+              "Keep0"      + System.lineSeparator()  
+            + " A B C "    + System.lineSeparator()  
+            + "Keep2"      + System.lineSeparator()  
+            + " D E F "    + System.lineSeparator(); 
         Path file = createFile(input);
         Main.main(new String[]{ "-s", "1", "-w", "all", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
-
-        StringBuilder expected = new StringBuilder();
-        String[] lines = input.split(System.lineSeparator(), -1);
-        for (int i = 1; i < lines.length; i += 2) {
-            expected.append(lines[i].replaceAll("\\s+", "")).append(System.lineSeparator());
-        }
-        Assertions.assertEquals(expected.toString(), capture.stdout());
+    
+        String expected =
+              "ABC" + System.lineSeparator()
+            + "DEF" + System.lineSeparator();
+        Assertions.assertEquals(expected, capture.stdout());
     }
 
     @Test
