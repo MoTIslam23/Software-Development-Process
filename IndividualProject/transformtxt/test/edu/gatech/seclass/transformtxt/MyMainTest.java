@@ -1404,4 +1404,14 @@ public class MyMainTest {
         Assertions.assertEquals(usageStrTest1, capture.stderr());
     }
 
+    @Test
+    public void transformtxtTest81() {
+        // Frame 81
+        String input = "a   b    c" + NL;
+        Path file = createFile(input);
+        Main.main(new String[]{ "-w", "spacing", file.toString() });
+        Assertions.assertTrue(capture.stderr().isEmpty());
+        Assertions.assertEquals("a b c" + NL, capture.stdout());
+    }
+
 }
