@@ -1384,4 +1384,13 @@ public class MyMainTest {
         Assertions.assertEquals(expected, capture.stdout());
     }
 
+    @Test
+    public void transformtxtTest79() {
+        // Frame 79
+        String fake = tempDirectory.resolve("doesnotexist.txt").toString();
+        Main.main(new String[]{ "-t", "5", fake });
+        Assertions.assertTrue(capture.stdout().isEmpty());
+        Assertions.assertEquals(usageStrTest1, capture.stderr());
+    }
+
 }
