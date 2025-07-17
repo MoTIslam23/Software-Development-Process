@@ -1422,7 +1422,16 @@ public class MyMainTest {
         Main.main(new String[]{ "-t", "-5", file.toString() });
         Assertions.assertTrue(capture.stdout().isEmpty());
         Assertions.assertEquals(usageStrTest1, capture.stderr());
+    }
 
+    @Test
+    public void transformtxtTest83() {
+        // Frame 83
+        String input = "hello world" + NL;
+        Path file = createFile(input);
+        Main.main(new String[]{ "-r", "foo", "bar", file.toString() });
+        Assertions.assertTrue(capture.stderr().isEmpty());
+        Assertions.assertEquals(input, capture.stdout());
     }
 
 }
