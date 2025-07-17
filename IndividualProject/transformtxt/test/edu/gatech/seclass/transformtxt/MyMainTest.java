@@ -1417,9 +1417,9 @@ public class MyMainTest {
     @Test
     public void transformtxtTest82() {
         // Frame 82
-        String input = "alpha" + NL;
+        String input = "beta" + NL;
         Path file = createFile(input);
-        Main.main(new String[]{ "-s", "-1", file.toString() });
+        Main.main(new String[]{ "-t", "-5", file.toString() });
         Assertions.assertTrue(capture.stdout().isEmpty());
         Assertions.assertEquals(usageStrTest1, capture.stderr());
 
