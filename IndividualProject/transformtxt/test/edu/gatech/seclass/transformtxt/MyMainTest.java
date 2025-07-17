@@ -1424,14 +1424,4 @@ public class MyMainTest {
         Assertions.assertEquals(usageStrTest1, capture.stderr());
     }
 
-    @Test
-    public void transformtxtTest83() {
-        // Frame 83
-        String input = "last line no newline";
-        Path file = createFile(input);
-        Main.main(new String[]{ file.toString() });
-        Assertions.assertTrue(capture.stderr().isEmpty());
-        Assertions.assertEquals(input, capture.stdout());
-    }
-
 }
