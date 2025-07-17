@@ -686,19 +686,18 @@ public class MyMainTest {
     @Test
     public void transformtxtTest35() {
         // Frame 35
-        String input = getFileContent(Path.of("content_with_eol.txt"));
+        String input = 
+              "Line0" + System.lineSeparator()
+            + "Line1Line1Line1" + System.lineSeparator()
+            + "Line2" + System.lineSeparator()
+            + "Line3Line3" + System.lineSeparator();
         Path file = createFile(input);
         Main.main(new String[]{ "-s", "1", "-t", "10", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
-
-        StringBuilder expected = new StringBuilder();
-        String[] lines = input.split(System.lineSeparator(), -1);
-        for (int i = 1; i < lines.length; i += 2) {
-            String l = lines[i];
-            expected.append(l.length() <= 10 ? l : l.substring(0, 10))
-                    .append(System.lineSeparator());
-        }
-        Assertions.assertEquals(expected.toString(), capture.stdout());
+        String expected = 
+              "Line1Line1" + System.lineSeparator()
+            + "Line3Line3" + System.lineSeparator();
+        Assertions.assertEquals(expected, capture.stdout());
     }
 
     @Test
