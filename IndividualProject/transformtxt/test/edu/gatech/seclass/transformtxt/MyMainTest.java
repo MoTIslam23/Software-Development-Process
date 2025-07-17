@@ -1397,7 +1397,7 @@ public class MyMainTest {
     @Test
     public void transformtxtTest80() {
         // Frame 80
-        String input = "short\n" + NL;
+        String input = "short" + System.lineSeparator() + NL;
         Path file = createFile(input);
         Main.main(new String[]{ "-t", "10", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
