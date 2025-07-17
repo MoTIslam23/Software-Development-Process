@@ -1427,13 +1427,11 @@ public class MyMainTest {
     @Test
     public void transformtxtTest83() {
         // Frame 83
-        String input = "a   b" + NL
-        + "   "  + NL
-        + "c\t\td" + NL;
+        String input = "last line no newline";
         Path file = createFile(input);
-        Main.main(new String[]{ "-w", "spacing", "-x", file.toString() });
+        Main.main(new String[]{ file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
-        Assertions.assertEquals("a b" + NL + " " + NL + "c d" + NL, capture.stdout());
+        Assertions.assertEquals(input, capture.stdout());
     }
 
 }
