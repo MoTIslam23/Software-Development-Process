@@ -1414,4 +1414,15 @@ public class MyMainTest {
         Assertions.assertEquals(usageStrTest1, capture.stderr());
     }
 
+
+    @Test
+    public void transformtxtTest82() {
+        // Frame 82
+        String input = "some text" + NL;
+        Path file = createFile(input);
+        Main.main(new String[]{ "-r", "old", file.toString() });
+        Assertions.assertTrue(capture.stdout().isEmpty());
+        Assertions.assertEquals(usageStrTest1, capture.stderr());
+    }
+
 }
