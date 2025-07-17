@@ -1414,16 +1414,14 @@ public class MyMainTest {
         Assertions.assertEquals(usageStrTest1, capture.stderr());
     }
 
-
-
     @Test
     public void transformtxtTest82() {
         // Frame 82
-        String input = "   abc" + NL;
+        String input = "aaaa" + NL;
         Path file = createFile(input);
-        Main.main(new String[]{ "-w", "invalid", file.toString() });
-        Assertions.assertTrue(capture.stdout().isEmpty());
-        Assertions.assertEquals(usageStrTest1, capture.stderr());
+        Main.main(new String[]{ "-r", "aa", "b", "-g", file.toString() });
+        Assertions.assertTrue(capture.stderr().isEmpty());
+        Assertions.assertEquals("bb" + NL, capture.stdout());
     }
 
 }
