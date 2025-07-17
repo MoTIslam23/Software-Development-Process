@@ -675,11 +675,11 @@ public class MyMainTest {
     @Test
     public void transformtxtTest34() {
         // Frame 34
-        String input = getFileContent(Path.of("content_with_eol.txt"));
+        String input = "One" + System.lineSeparator()
+                     + "Two" + System.lineSeparator();
         Path file = createFile(input);
         Main.main(new String[]{ "-s", "1", "-t", "0", "-x", file.toString() });
         Assertions.assertTrue(capture.stderr().isEmpty());
-
         Assertions.assertEquals("", capture.stdout());
     }
 
