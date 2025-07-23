@@ -30,7 +30,8 @@ public class Main {
         if (tokens.length == 0) {
             try {
                 String content = Files.readString(path);
-                if (content.isEmpty() || content.contains(System.lineSeparator())) {
+                String sep = System.lineSeparator();
+                if (content.isEmpty() || content.endsWith(sep)) {
                     System.out.print(content);
                 } else {
                     System.err.print(USAGE);
@@ -116,6 +117,10 @@ public class Main {
         try {
             String content = Files.readString(path);
             String sep = System.lineSeparator();
+            if (!content.isEmpty() && !content.endsWith(sep)) {
+                System.err.print(USAGE);
+                return;
+            }
             String[] raw = content.split(Pattern.quote(sep), -1);
             List<String> temp = new ArrayList<>(Arrays.asList(raw));
             if (!temp.isEmpty() && temp.get(temp.size() - 1).isEmpty()) {
